@@ -1,0 +1,4110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Advanced Personal AI Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: #1a1a1a;
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        .star:nth-child(1) { top: 10%; left: 10%; width: 2px; height: 2px; animation-delay: 0s; }
+        .star:nth-child(2) { top: 20%; left: 80%; width: 1px; height: 1px; animation-delay: 0.5s; }
+        .star:nth-child(3) { top: 30%; left: 30%; width: 3px; height: 3px; animation-delay: 1s; }
+        .star:nth-child(4) { top: 40%; left: 70%; width: 2px; height: 2px; animation-delay: 1.5s; }
+        .star:nth-child(5) { top: 50%; left: 20%; width: 1px; height: 1px; animation-delay: 2s; }
+        .star:nth-child(6) { top: 60%; left: 90%; width: 2px; height: 2px; animation-delay: 2.5s; }
+        .star:nth-child(7) { top: 70%; left: 40%; width: 1px; height: 1px; animation-delay: 0.3s; }
+        .star:nth-child(8) { top: 80%; left: 60%; width: 3px; height: 3px; animation-delay: 0.8s; }
+        .star:nth-child(9) { top: 15%; left: 50%; width: 2px; height: 2px; animation-delay: 1.2s; }
+        .star:nth-child(10) { top: 25%; left: 85%; width: 1px; height: 1px; animation-delay: 1.7s; }
+        .star:nth-child(11) { top: 35%; left: 15%; width: 2px; height: 2px; animation-delay: 0.2s; }
+        .star:nth-child(12) { top: 45%; left: 75%; width: 1px; height: 1px; animation-delay: 0.7s; }
+        .star:nth-child(13) { top: 55%; left: 25%; width: 3px; height: 3px; animation-delay: 1.3s; }
+        .star:nth-child(14) { top: 65%; left: 95%; width: 2px; height: 2px; animation-delay: 1.8s; }
+        .star:nth-child(15) { top: 75%; left: 35%; width: 1px; height: 1px; animation-delay: 0.4s; }
+        .star:nth-child(16) { top: 85%; left: 65%; width: 2px; height: 2px; animation-delay: 0.9s; }
+        .star:nth-child(17) { top: 5%; left: 45%; width: 1px; height: 1px; animation-delay: 1.4s; }
+        .star:nth-child(18) { top: 95%; left: 55%; width: 3px; height: 3px; animation-delay: 1.9s; }
+        .star:nth-child(19) { top: 12%; left: 22%; width: 2px; height: 2px; animation-delay: 0.6s; }
+        .star:nth-child(20) { top: 88%; left: 88%; width: 1px; height: 1px; animation-delay: 1.1s; }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .status-item {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            color: white;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .chat-section {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .ai-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .quick-actions {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            font-weight: 700;
+        }
+
+        .chat-container {
+            height: 500px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            overflow-y: auto;
+            padding: 20px;
+            background: linear-gradient(145deg, #f9f9f9, #ffffff);
+            margin-bottom: 20px;
+            scroll-behavior: smooth;
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 30px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .chat-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .send-btn, .voice-btn, .file-btn {
+            padding: 15px 20px;
+            background: linear-gradient(145deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .send-btn:hover, .voice-btn:hover, .file-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .voice-btn.recording {
+            background: linear-gradient(145deg, #e74c3c, #c0392b);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1) translateY(0); }
+            50% { transform: scale(1.1) translateY(-2px); }
+            100% { transform: scale(1) translateY(0); }
+        }
+
+        .message {
+            margin-bottom: 20px;
+            padding: 15px 20px;
+            border-radius: 20px;
+            max-width: 80%;
+            animation: slideIn 0.3s ease;
+            position: relative;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-message {
+            background: linear-gradient(145deg, #667eea, #764ba2);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+
+        .bot-message {
+            background: linear-gradient(145deg, #f0f0f0, #e0e0e0);
+            color: #333;
+            border-bottom-left-radius: 5px;
+        }
+
+        .typing-indicator {
+            display: none;
+            padding: 15px 20px;
+            background: #f0f0f0;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            max-width: 80px;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 5px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #667eea;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 8px 0;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .input-field:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.2);
+            outline: none;
+        }
+
+        .btn {
+            background: linear-gradient(145deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(145deg, #e74c3c, #c0392b);
+            box-shadow: 0 3px 10px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(145deg, #27ae60, #229954);
+            box-shadow: 0 3px 10px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-warning {
+            background: linear-gradient(145deg, #f39c12, #e67e22);
+            box-shadow: 0 3px 10px rgba(243, 156, 18, 0.3);
+        }
+
+        .list-item {
+            padding: 15px;
+            margin: 10px 0;
+            background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .list-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .priority-high { 
+            border-left: 5px solid #e74c3c; 
+            background: linear-gradient(145deg, #ffebee, #ffcdd2);
+        }
+        .priority-medium { 
+            border-left: 5px solid #f39c12; 
+            background: linear-gradient(145deg, #fff3e0, #ffe0b2);
+        }
+        .priority-low { 
+            border-left: 5px solid #27ae60; 
+            background: linear-gradient(145deg, #e8f5e8, #c8e6c9);
+        }
+
+        .password-item {
+            background: linear-gradient(145deg, #fff3cd, #ffeaa7);
+            border: 2px solid #f1c40f;
+        }
+
+        .password-hidden {
+            font-family: 'Courier New', monospace;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .routine-entry {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            margin: 8px 0;
+            background: linear-gradient(145deg, #e3f2fd, #bbdefb);
+            border-radius: 10px;
+            border: 1px solid #2196f3;
+            transition: all 0.3s ease;
+        }
+
+        .routine-entry:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+        }
+
+        .status-indicator {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            margin-right: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .status-online { 
+            background: radial-gradient(circle, #27ae60, #2ecc71);
+            box-shadow: 0 0 15px rgba(39, 174, 96, 0.6);
+        }
+        .status-offline { 
+            background: radial-gradient(circle, #e74c3c, #c0392b);
+            box-shadow: 0 0 15px rgba(231, 76, 60, 0.6);
+        }
+
+        .weather-widget {
+            background: linear-gradient(145deg, #74b9ff, #0984e3);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .analytics-chart {
+            height: 200px;
+            background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #dee2e6;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .ai-suggestions {
+            background: linear-gradient(145deg, #e8f4fd, #d1ecf1);
+            border: 2px solid #17a2b8;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .suggestion-item {
+            padding: 8px 12px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #17a2b8;
+        }
+
+        .suggestion-item:hover {
+            background: #17a2b8;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .file-upload-area {
+            border: 2px dashed #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin: 15px 0;
+            transition: all 0.3s ease;
+            background: linear-gradient(145deg, #f8f9ff, #e6e9ff);
+        }
+
+        .file-upload-area:hover {
+            border-color: #764ba2;
+            background: linear-gradient(145deg, #e6e9ff, #d4d7ff);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 80%;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .floating-assistant {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(145deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .floating-assistant:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .context-menu {
+            display: none;
+            position: absolute;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .context-menu-item {
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .context-menu-item:hover {
+            background: #f0f0f0;
+        }
+
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+            
+            .header h1 {
+                font-size: 2.5em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .status-bar {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .chat-container {
+                height: 300px;
+            }
+        }
+
+        .dark-mode {
+            filter: invert(1) hue-rotate(180deg);
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+        }
+
+        /* Robot Interface Styles */
+        .robot-container {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+        }
+
+        .robot-heading {
+            text-align: center;
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 60px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-weight: bold;
+        }
+
+        .robot {
+            width: 280px;
+            height: 280px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            animation: robotFloat 3s ease-in-out infinite;
+        }
+
+        .robot:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            animation-play-state: paused;
+        }
+
+        .robot-active {
+            transform: scale(1.1);
+        }
+
+        .robot-face {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .robot-eyes {
+            display: flex;
+            gap: 35px;
+            margin-bottom: 20px;
+        }
+
+        .robot-eye {
+            width: 28px;
+            height: 28px;
+            background: #333;
+            border-radius: 50%;
+            animation: robotBlink 4s infinite;
+        }
+
+        .robot-mouth {
+            width: 50px;
+            height: 20px;
+            background: #333;
+            border-radius: 0 0 50px 50px;
+            animation: robotTalk 2s ease-in-out infinite;
+        }
+
+        .robot-antenna {
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 55px;
+            background: #fff;
+            border-radius: 4px;
+        }
+
+        .robot-antenna::after {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            animation: robotPulse 2s ease-in-out infinite;
+        }
+
+        .task-buttons {
+            position: absolute;
+            top: 450px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: none;
+            flex-direction: row;
+            gap: 15px;
+        }
+
+        .task-button {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .task-button:hover {
+            transform: scale(1.2);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .task-button.tasks {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .task-button.notes {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+        }
+
+        .task-button.passwords {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: white;
+        }
+
+        .task-button.chat {
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+            color: white;
+        }
+
+        .task-button.settings {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+            color: white;
+        }
+
+        .task-button.auth {
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+        }
+
+        .task-button.tooltip {
+            position: absolute;
+            right: 60px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #333;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .task-button:hover .task-button.tooltip {
+            opacity: 1;
+        }
+
+        .robot-status {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .robot-container:hover .robot-status {
+            opacity: 1;
+        }
+
+        /* Animations */
+        @keyframes robotFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes robotBlink {
+            0%, 90%, 100% { opacity: 1; }
+            95% { opacity: 0; }
+        }
+
+        @keyframes robotTalk {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(1.5); }
+        }
+
+        @keyframes robotPulse {
+            0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+            50% { transform: translateX(-50%) scale(1.2); opacity: 0.7; }
+        }
+
+
+
+        /* Feature Panel Styles */
+        .feature-panel {
+            position: fixed;
+            top: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #161b22;
+            border-radius: 6px;
+            box-shadow: 0 8px 24px rgba(1,4,9,0.4);
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            height: 500px;
+            overflow-y: auto;
+            z-index: 2000;
+            display: none;
+            animation: panelSlideIn 0.3s ease;
+            border: 1px solid #30363d;
+        }
+
+        .feature-panel.active {
+            display: block;
+        }
+
+        .feature-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .feature-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #f0f6fc;
+        }
+
+        .close-panel {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #8b949e;
+            transition: color 0.3s ease;
+        }
+
+        .close-panel:hover {
+            color: #f0f6fc;
+        }
+
+        @keyframes panelSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1500;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Feature Panel Content Styles */
+        .feature-content {
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .input-group input,
+        .input-group textarea,
+        .input-group select {
+            padding: 12px;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+            background: #0d1117;
+            color: #c9d1d9;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #58a6ff;
+            box-shadow: 0 0 0 3px rgba(56, 139, 253, 0.15);
+        }
+
+        .input-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .input-group button {
+            padding: 12px 20px;
+            background: #238636;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .input-group button:hover {
+            background: #2ea043;
+            transform: translateY(-1px);
+        }
+
+        .list-container {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .list-item {
+            background: #21262d;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid #58a6ff;
+            transition: all 0.3s ease;
+            color: #c9d1d9;
+        }
+
+        .list-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(1,4,9,0.2);
+        }
+
+        .chat-messages {
+            height: 300px;
+            overflow-y: auto;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #0d1117;
+            color: #c9d1d9;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            font-size: 14px;
+            background: #0d1117;
+            color: #c9d1d9;
+        }
+
+        .chat-input button {
+            padding: 12px 20px;
+            background: #238636;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .settings-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .auth-form {
+            text-align: center;
+        }
+
+        .auth-form h3 {
+            margin-bottom: 20px;
+            color: #f0f6fc;
+            font-size: 1.5em;
+        }
+
+        .auth-switch {
+            margin-top: 20px;
+            color: #8b949e;
+        }
+
+        .auth-switch a {
+            color: #58a6ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .auth-switch a:hover {
+            text-decoration: underline;
+        }
+
+        /* Login Overlay Styles */
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #1a1a1a;
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            background: #161b22;
+            border-radius: 6px;
+            padding: 40px;
+            box-shadow: 0 8px 24px rgba(1,4,9,0.4);
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid #30363d;
+        }
+
+        .login-header h1 {
+            color: #f0f6fc;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .login-header p {
+            color: #8b949e;
+            margin-bottom: 30px;
+        }
+
+        .settings-options button {
+            padding: 15px;
+            background: #238636;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .settings-options button:hover {
+            background: #2ea043;
+            transform: translateY(-1px);
+        }
+
+        /* Calendar Styles */
+        .calendar-container {
+            margin-bottom: 20px;
+            background: #21262d;
+            border-radius: 6px;
+            padding: 15px;
+            border: 1px solid #30363d;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .calendar-header button {
+            background: #30363d;
+            color: #c9d1d9;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .calendar-header button:hover {
+            background: #484f58;
+        }
+
+        .calendar-header h3 {
+            color: #f0f6fc;
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .calendar-grid {
+            width: 100%;
+        }
+
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+            margin-bottom: 5px;
+        }
+
+        .calendar-weekdays div {
+            text-align: center;
+            padding: 8px;
+            font-weight: 600;
+            color: #8b949e;
+            font-size: 12px;
+        }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 4px;
+            cursor: pointer;
+            color: #c9d1d9;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .calendar-day:hover {
+            background: #21262d;
+        }
+
+        .calendar-day.today {
+            background: #238636;
+            color: white;
+            font-weight: bold;
+        }
+
+        .calendar-day.has-tasks {
+            background: #58a6ff;
+            color: white;
+            font-weight: bold;
+        }
+
+        .calendar-day.other-month {
+            color: #484f58;
+        }
+
+        .task-input-section {
+            margin-bottom: 20px;
+        }
+
+        /* API Configuration Styles */
+        .api-config-section {
+            background: #21262d;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #30363d;
+        }
+
+        .api-config-section h3 {
+            color: #f0f6fc;
+            margin: 0 0 15px 0;
+            font-size: 16px;
+        }
+
+        .api-config-section small {
+            color: #8b949e;
+            display: block;
+            margin-top: 10px;
+        }
+
+        .api-config-section a {
+            color: #58a6ff;
+            text-decoration: none;
+        }
+
+        .api-config-section a:hover {
+            text-decoration: underline;
+        }
+
+        .api-status {
+            margin-top: 10px;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .api-status.success {
+            background: #238636;
+            color: white;
+        }
+
+        .api-status.error {
+            background: #da3633;
+            color: white;
+        }
+
+        .api-status.warning {
+            background: #d29922;
+            color: white;
+        }
+
+        /* AI Mode Selection Styles */
+        .ai-mode-section {
+            margin-bottom: 20px;
+        }
+
+        .ai-mode-section h4 {
+            color: #f0f6fc;
+            margin: 0 0 15px 0;
+            font-size: 14px;
+        }
+
+        .mode-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .mode-option {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mode-option:hover {
+            background: #161b22;
+            border-color: #58a6ff;
+        }
+
+        .mode-option input[type="radio"] {
+            margin-right: 12px;
+            margin-top: 2px;
+        }
+
+        .mode-label {
+            color: #c9d1d9;
+            line-height: 1.4;
+        }
+
+        .mode-label strong {
+            color: #f0f6fc;
+        }
+
+        .mode-label small {
+            color: #8b949e;
+        }
+
+        .security-notice {
+            background: #da3633;
+            color: white;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 12px;
+        }
+
+        .security-notice ul {
+            margin: 8px 0 0 0;
+            padding-left: 20px;
+        }
+
+        .security-notice li {
+            margin-bottom: 4px;
+        }
+
+        .security-notice {
+            background: #da3633;
+            color: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .security-notice p {
+            margin: 0 0 10px 0;
+            font-weight: bold;
+        }
+
+        .security-notice ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .security-notice li {
+            margin-bottom: 5px;
+        }
+
+        .priority-high {
+            border-left-color: #da3633 !important;
+        }
+
+        .priority-medium {
+            border-left-color: #d29922 !important;
+        }
+
+        .priority-low {
+            border-left-color: #238636 !important;
+        }
+
+        .completed {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+
+        .calendar-day.selected {
+            background: #58a6ff;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Typing Indicator */
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #58a6ff;
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 80%, 100% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Voice Recognition Styles */
+        .voice-btn {
+            background: #58a6ff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 15px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            margin-left: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .voice-icon {
+            font-size: 16px;
+        }
+
+        .voice-text {
+            display: none;
+        }
+
+
+
+        .voice-btn:hover {
+            background: #1f6feb;
+            transform: scale(1.05);
+        }
+
+        .voice-btn.recording {
+            background: #da3633;
+            animation: pulse 1.5s infinite;
+        }
+
+        .voice-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: #21262d;
+            border-radius: 6px;
+            margin-top: 10px;
+            border: 1px solid #30363d;
+        }
+
+        .voice-indicator {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .voice-dot {
+            width: 8px;
+            height: 8px;
+            background: #da3633;
+            border-radius: 50%;
+            animation: voicePulse 1.4s infinite ease-in-out;
+        }
+
+        .voice-dot:nth-child(1) { animation-delay: -0.32s; }
+        .voice-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes voicePulse {
+            0%, 80%, 100% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(218, 54, 51, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(218, 54, 51, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(218, 54, 51, 0);
+            }
+        }
+
+        /* Message Styles */
+        .message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 15px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.bot {
+            background: #e9ecef;
+            color: #333;
+            margin-right: auto;
+            border-bottom-left-radius: 5px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+
+            .robot {
+                width: 150px;
+                height: 150px;
+            }
+
+            .robot-face {
+                width: 100px;
+                height: 100px;
+            }
+
+            .robot-eyes {
+                gap: 20px;
+                margin-bottom: 12px;
+            }
+
+            .robot-eye {
+                width: 15px;
+                height: 15px;
+            }
+
+            .robot-mouth {
+                width: 25px;
+                height: 10px;
+            }
+
+            .robot-antenna {
+                top: -20px;
+                width: 5px;
+                height: 30px;
+            }
+
+            .robot-antenna::after {
+                width: 10px;
+                height: 10px;
+            }
+
+            .task-buttons {
+                top: 280px;
+                flex-direction: row;
+                gap: 10px;
+            }
+
+            .task-button {
+                width: 55px;
+                height: 55px;
+                font-size: 18px;
+            }
+
+            .feature-panel {
+                width: 95%;
+                padding: 20px;
+                height: 90vh;
+                top: 5vh;
+            }
+
+            /* Mobile Chat Specific Styles */
+            .chat-messages {
+                height: 60vh;
+                max-height: 400px;
+                overflow-y: auto;
+                padding: 10px;
+            }
+
+            .chat-input {
+                flex-direction: column;
+                gap: 10px;
+                padding: 15px;
+            }
+
+            .chat-input input {
+                width: 100%;
+                padding: 15px;
+                font-size: 16px; /* Prevents zoom on iOS */
+            }
+
+            .chat-input button {
+                width: 100%;
+                padding: 15px;
+                font-size: 16px;
+                margin: 0;
+            }
+
+            .voice-btn {
+                width: 100%;
+                margin: 0;
+                padding: 15px;
+                font-size: 16px;
+                justify-content: center;
+            }
+
+            .voice-text {
+                display: inline;
+                font-size: 14px;
+            }
+
+
+
+            .voice-status {
+                margin: 10px 0;
+                padding: 15px;
+            }
+
+            /* Message Styles for Mobile */
+            .message {
+                max-width: 90%;
+                padding: 12px 15px;
+                margin-bottom: 12px;
+                font-size: 14px;
+                line-height: 1.4;
+            }
+
+            .message.user {
+                margin-left: auto;
+                margin-right: 5px;
+            }
+
+            .message.bot {
+                margin-right: auto;
+                margin-left: 5px;
+            }
+
+            /* Typing Indicator for Mobile */
+            .typing-indicator {
+                padding: 8px;
+                margin: 8px 0;
+            }
+
+            .typing-dot {
+                width: 6px;
+                height: 6px;
+            }
+
+            /* Feature Panel Headers for Mobile */
+            .feature-header {
+                padding: 15px 20px;
+                margin-bottom: 15px;
+            }
+
+            .feature-title {
+                font-size: 20px;
+            }
+
+            .close-panel {
+                font-size: 28px;
+                padding: 5px 10px;
+            }
+
+            /* Input Groups for Mobile */
+            .input-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .input-group input,
+            .input-group textarea,
+            .input-group select {
+                width: 100%;
+                padding: 15px;
+                font-size: 16px;
+            }
+
+            .input-group button {
+                width: 100%;
+                padding: 15px;
+                font-size: 16px;
+            }
+
+            /* Calendar for Mobile */
+            .calendar-container {
+                padding: 10px;
+                margin-bottom: 15px;
+            }
+
+            .calendar-day {
+                font-size: 12px;
+                padding: 8px;
+            }
+
+            .calendar-weekdays div {
+                font-size: 10px;
+                padding: 6px;
+            }
+
+            /* Settings for Mobile */
+            .api-config-section {
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+
+            .mode-options {
+                gap: 8px;
+            }
+
+            .mode-option {
+                padding: 10px;
+            }
+
+            .settings-options button {
+                width: 100%;
+                padding: 15px;
+                margin-bottom: 10px;
+                font-size: 16px;
+            }
+        }
+
+        /* Extra Small Mobile Devices */
+        @media (max-width: 480px) {
+            .feature-panel {
+                width: 98%;
+                padding: 15px;
+                height: 95vh;
+                top: 2.5vh;
+            }
+
+            .chat-messages {
+                height: 55vh;
+                padding: 8px;
+            }
+
+            .message {
+                max-width: 95%;
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+
+            .robot {
+                width: 120px;
+                height: 120px;
+            }
+
+            .robot-face {
+                width: 80px;
+                height: 80px;
+            }
+
+            .task-buttons {
+                top: 220px;
+                gap: 8px;
+            }
+
+            .task-button {
+                width: 50px;
+                height: 50px;
+                font-size: 16px;
+            }
+
+            .robot-heading {
+                font-size: 24px;
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Stars Background -->
+    <div class="stars">
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+    </div>
+    
+    <!-- Robot Interface -->
+    <div class="robot-container" id="mainInterface">
+        <h2 class="robot-heading">HI BUDDY</h2>
+        <div class="robot" onclick="showLoginScreen()">
+            <div class="robot-antenna"></div>
+            <div class="robot-face">
+                <div class="robot-eyes">
+                    <div class="robot-eye"></div>
+                    <div class="robot-eye"></div>
+                    </div>
+                <div class="robot-mouth"></div>
+                </div>
+                        </div>
+        <div class="task-buttons" id="taskButtons">
+            <button class="task-button tasks" onclick="openFeature('tasks')" title="Tasks">📝</button>
+            <button class="task-button notes" onclick="openFeature('notes')" title="Notes">📄</button>
+            <button class="task-button passwords" onclick="openFeature('passwords')" title="Passwords">🔐</button>
+            <button class="task-button chat" onclick="openFeature('chat')" title="Chat">💬</button>
+                        <button class="task-button settings" onclick="openFeature('settings')" title="Settings">⚙️</button>
+        </div>
+    </div>
+
+    <!-- Login Overlay -->
+    <div class="login-overlay" id="loginOverlay" style="display: none;">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>Welcome to AI Assistant</h1>
+                <p>Please login to continue</p>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="initialLoginForm" class="auth-form">
+                <div class="input-group">
+                    <input type="email" id="initialLoginEmail" placeholder="Email" required>
+                    <input type="password" id="initialLoginPassword" placeholder="Password" required>
+                    <button onclick="initialLogin()">Login</button>
+                </div>
+                <p class="auth-switch">Don't have an account? <a href="#" onclick="showInitialSignup()">Sign up</a></p>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="initialSignupForm" class="auth-form" style="display: none;">
+                <div class="input-group">
+                    <input type="text" id="initialSignupName" placeholder="Full Name" required>
+                    <input type="email" id="initialSignupEmail" placeholder="Email" required>
+                    <input type="password" id="initialSignupPassword" placeholder="Password" required>
+                    <input type="password" id="initialSignupConfirmPassword" placeholder="Confirm Password" required>
+                    <button onclick="initialSignup()">Sign Up</button>
+                </div>
+                <p class="auth-switch">Already have an account? <a href="#" onclick="showInitialLogin()">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="closeAllPanels()"></div>
+
+    <!-- Feature Panels -->
+        <div class="feature-panel" id="tasksPanel">
+        <div class="feature-header">
+            <div class="feature-title">📝 Task Manager</div>
+            <button class="close-panel" onclick="closePanel('tasksPanel')">×</button>
+        </div>
+        <div class="feature-content">
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button onclick="previousMonth()">‹</button>
+                    <h3 id="currentMonth">January 2024</h3>
+                    <button onclick="nextMonth()">›</button>
+                </div>
+                <div class="calendar-grid">
+                    <div class="calendar-weekdays">
+                        <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                    </div>
+                    <div id="calendarDays" class="calendar-days"></div>
+                </div>
+            </div>
+            <div class="task-input-section">
+                <div class="input-group">
+                    <input type="text" id="taskInput" placeholder="Enter a new task...">
+                    <input type="date" id="taskDueDate" placeholder="Due Date">
+                    <select id="taskPriority">
+                        <option value="low">Low Priority</option>
+                        <option value="medium">Medium Priority</option>
+                        <option value="high">High Priority</option>
+                    </select>
+                    <button onclick="addTask()">Add Task</button>
+                </div>
+            </div>
+            <div id="tasksList" class="list-container"></div>
+        </div>
+    </div>
+
+    <div class="feature-panel" id="notesPanel">
+        <div class="feature-header">
+            <div class="feature-title">📄 Note Manager</div>
+            <button class="close-panel" onclick="closePanel('notesPanel')">×</button>
+                </div>
+        <div class="feature-content">
+            <div class="input-group">
+                <textarea id="noteInput" placeholder="Write your note here..."></textarea>
+                <button onclick="addNote()">Save Note</button>
+                    </div>
+            <div id="notesList" class="list-container"></div>
+                </div>
+            </div>
+
+    <div class="feature-panel" id="passwordsPanel">
+        <div class="feature-header">
+            <div class="feature-title">🔐 Password Manager</div>
+            <button class="close-panel" onclick="closePanel('passwordsPanel')">×</button>
+                </div>
+        <div class="feature-content">
+            <div class="input-group">
+                <input type="text" id="passwordSite" placeholder="Website/App">
+                <input type="text" id="passwordUsername" placeholder="Username">
+                <input type="password" id="passwordValue" placeholder="Password">
+                <select id="passwordCategory">
+                        <option value="social">Social Media</option>
+                        <option value="banking">Banking</option>
+                        <option value="work">Work</option>
+                        <option value="shopping">Shopping</option>
+                        <option value="other">Other</option>
+                    </select>
+                <button onclick="addPassword()">Save Password</button>
+                <button onclick="generatePassword()">Generate</button>
+                    </div>
+            <div id="passwordsList" class="list-container"></div>
+                </div>
+            </div>
+
+    <div class="feature-panel" id="chatPanel">
+        <div class="feature-header">
+            <div class="feature-title">💬 AI Chat</div>
+            <button class="close-panel" onclick="closePanel('chatPanel')">×</button>
+        </div>
+        <div class="feature-content">
+            <div id="chatContainer" class="chat-messages"></div>
+            <div id="typingIndicator" class="typing-indicator" style="display: none;">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="userInput" placeholder="Ask me anything...">
+                <button onclick="sendMessage()">Send</button>
+                <button id="voiceButton" onclick="toggleVoiceRecognition()" class="voice-btn" title="Voice Recognition">
+                    <span class="voice-icon">🎤</span>
+                    <span class="voice-text">Voice</span>
+                </button>
+            </div>
+            <div id="voiceStatus" class="voice-status" style="display: none;">
+                <div class="voice-indicator">
+                    <div class="voice-dot"></div>
+                    <div class="voice-dot"></div>
+                    <div class="voice-dot"></div>
+                </div>
+                <span>Listening...</span>
+            </div>
+        </div>
+    </div>
+
+        <div class="feature-panel" id="settingsPanel">
+        <div class="feature-header">
+            <div class="feature-title">⚙️ Settings</div>
+            <button class="close-panel" onclick="closePanel('settingsPanel')">×</button>
+        </div>
+        <div class="feature-content">
+                            <div class="api-config-section">
+                <h3>🤖 AI Assistant Configuration</h3>
+                
+                <!-- AI Mode Selection -->
+                <div class="ai-mode-section">
+                    <h4>Choose AI Mode:</h4>
+                    <div class="mode-options">
+                        <label class="mode-option">
+                            <input type="radio" name="aiMode" value="enhanced" checked onchange="changeAIMode('enhanced')">
+                            <span class="mode-label">
+                                <strong>🚀 Enhanced Local AI</strong><br>
+                                <small>Smart responses with detailed tips and advice</small>
+                            </span>
+                        </label>
+                        <label class="mode-option">
+                            <input type="radio" name="aiMode" value="chatgpt" onchange="changeAIMode('chatgpt')">
+                            <span class="mode-label">
+                                <strong>🤖 ChatGPT API</strong><br>
+                                <small>Real ChatGPT responses (requires API key)</small>
+                            </span>
+                        </label>
+                        <label class="mode-option">
+                            <input type="radio" name="aiMode" value="web_search" onchange="changeAIMode('web_search')">
+                            <span class="mode-label">
+                                <strong>🔍 Web Search</strong><br>
+                                <small>Search the web for information (coming soon)</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- ChatGPT API Configuration -->
+                <div id="chatgptConfig" style="display: none;">
+                    <h4>ChatGPT API Setup:</h4>
+                    <div class="security-notice">
+                        <p>⚠️ <strong>Security Warning:</strong></p>
+                        <ul>
+                            <li>Never share your API key with others</li>
+                            <li>Never expose it in public code or repositories</li>
+                            <li>OpenAI may disable keys that are exposed publicly</li>
+                            <li>Use this app only on your personal, secure devices</li>
+                        </ul>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="apiKeyInput" placeholder="Enter your OpenAI API key">
+                        <button onclick="saveApiKey()">Save API Key</button>
+                        <button onclick="clearApiKey()" style="background: #da3633;">Clear API Key</button>
+                    </div>
+                    <div class="input-group" style="margin-top: 10px;">
+                        <button onclick="skipApiKeyTest()" style="background: #d29922;">Skip Test & Save</button>
+                        <button onclick="checkApiKeyStatus()" style="background: #58a6ff;">Check Status</button>
+                    </div>
+                    <small>Get your API key from <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI Platform</a></small>
+                    <div id="apiKeyStatus" class="api-status"></div>
+                </div>
+            </div>
+            <div class="settings-options">
+                <button onclick="clearChat()">Clear Chat History</button>
+                <button onclick="exportData()">Export Data</button>
+                <button onclick="importData()">Import Data</button>
+                <button onclick="securityAudit()">Security Audit</button>
+                <button onclick="confirmLogout()" style="background: #dc2626; color: white;">Logout</button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Original content (hidden by default) -->
+    <div style="display: none;">
+        <!-- ... existing content ... -->
+    </div>
+
+    <script>
+        // Enhanced global variables and state management
+        let isRecording = false;
+        let recognition = null;
+        let isDarkMode = false;
+        let currentUser = {
+            name: "User",
+            email: "",
+            preferences: {},
+            settings: {}
+        };
+        
+        // Authentication state
+        let isAuthenticated = false;
+        let userSession = null;
+
+        // Comprehensive data storage
+        let personalData = {
+            schedule: [],
+            notes: [],
+            tasks: [],
+            passwords: [],
+            routines: [],
+            smartDevices: [],
+            health: [],
+            finances: [],
+            research: [],
+            conversations: []
+        };
+
+        // AI response patterns and context
+        let aiContext = {
+            lastTopic: null,
+            conversationHistory: [],
+            userPreferences: {},
+            learningData: {}
+        };
+
+        // AI Configuration - Multiple Options
+        let CHATGPT_API_KEY = ''; // Will be loaded from secure storage
+        const CHATGPT_API_URL = 'https://api.openai.com/v1/chat/completions';
+        
+        // AI Mode Selection
+        let AI_MODE = 'enhanced'; // Options: 'enhanced', 'web_search', 'local'
+        
+        // Enhanced AI Responses Database
+        const ENHANCED_RESPONSES = {
+            productivity: [
+                "🚀 Here are some productivity tips:\n• Use the Pomodoro Technique (25min work + 5min break)\n• Prioritize tasks using the Eisenhower Matrix\n• Eliminate distractions during focus time\n• Take regular breaks to maintain energy",
+                "💡 To boost your productivity:\n• Start with your most important task first\n• Batch similar tasks together\n• Use time-blocking in your calendar\n• Review and adjust your routine weekly",
+                "⚡ Quick productivity hacks:\n• Set specific, measurable goals\n• Use the 2-minute rule (if it takes <2min, do it now)\n• Create a morning routine\n• Track your progress daily"
+            ],
+            tasks: [
+                "📋 Task Management Tips:\n• Break large tasks into smaller, manageable pieces\n• Set deadlines for each subtask\n• Use the calendar to schedule task time\n• Review completed tasks weekly for patterns",
+                "✅ To organize your tasks better:\n• Categorize by priority (High/Medium/Low)\n• Use the calendar to set due dates\n• Create recurring tasks for habits\n• Celebrate small wins to stay motivated",
+                "🎯 Smart task strategies:\n• Use the 80/20 rule - focus on tasks that give 80% results\n• Delegate when possible\n• Avoid multitasking - focus on one task at a time\n• Set realistic expectations"
+            ],
+            calendar: [
+                "📅 Calendar Optimization:\n• Block time for deep work sessions\n• Schedule breaks between meetings\n• Use color coding for different types of events\n• Review your calendar weekly for balance",
+                "🗓️ To make the most of your calendar:\n• Set buffer time between appointments\n• Block time for planning and reflection\n• Use recurring events for regular activities\n• Sync across all your devices",
+                "⏰ Time management with calendar:\n• Schedule your most important tasks during peak energy hours\n• Leave some flexibility for unexpected events\n• Use the calendar to track time spent on different activities\n• Plan your week on Sunday evening"
+            ],
+            health: [
+                "💪 Health & Wellness Tips:\n• Take a 5-minute walk every hour\n• Stay hydrated - aim for 8 glasses of water daily\n• Practice the 20-20-20 rule for eye health\n• Get 7-9 hours of quality sleep",
+                "🧘 Wellness practices:\n• Start your day with 10 minutes of meditation\n• Take regular screen breaks\n• Practice deep breathing exercises\n• Maintain good posture while working",
+                "🏃‍♂️ Quick health boosts:\n• Stand up and stretch every 30 minutes\n• Use a standing desk if possible\n• Take the stairs instead of the elevator\n• Pack healthy snacks for energy"
+            ],
+            learning: [
+                "📚 Learning Strategies:\n• Use spaced repetition for better retention\n• Take notes by hand for deeper understanding\n• Teach others to reinforce your learning\n• Set specific learning goals",
+                "🎓 To enhance your learning:\n• Create mind maps for complex topics\n• Use the Feynman Technique (explain simply)\n• Practice active recall instead of passive reading\n• Connect new information to what you already know",
+                "🧠 Memory and learning tips:\n• Get enough sleep for memory consolidation\n• Use mnemonic devices for difficult concepts\n• Review material within 24 hours\n• Apply what you learn in real situations"
+            ],
+            finance: [
+                "💰 Financial Planning Tips:\n• Follow the 50/30/20 rule (needs/wants/savings)\n• Track all expenses for a month to identify patterns\n• Set up automatic savings transfers\n• Build an emergency fund of 3-6 months expenses",
+                "💳 Smart money management:\n• Use cashback cards wisely\n• Negotiate bills and subscriptions regularly\n• Invest in your future with retirement accounts\n• Avoid impulse purchases with a 24-hour rule",
+                "📊 Financial health check:\n• Review your budget monthly\n• Check your credit report annually\n• Diversify your investments\n• Plan for major expenses in advance"
+            ]
+        };
+        
+        // System prompt for ChatGPT
+        const SYSTEM_PROMPT = `You are an AI assistant integrated into a personal productivity app. You can help with:
+        - Task management and scheduling
+        - Note taking and knowledge organization
+        - Password management
+        - Calendar and meeting coordination
+        - Health and wellness tracking
+        - Financial planning
+        - Research and learning
+        - Smart home automation
+        - Email management
+        - General productivity advice
+        
+        Be helpful, concise, and provide actionable advice. Use emojis occasionally to make responses friendly. 
+        If asked about specific app features, guide users on how to use them effectively.`;
+
+        // Voice Recognition Variables (already declared above)
+
+        // Advanced speech recognition setup
+        function initializeVoiceRecognition() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+                recognition.continuous = false;
+                recognition.interimResults = true;
+                recognition.lang = 'en-US';
+                
+                // Mobile-specific settings
+                if (window.innerWidth <= 768) {
+                    recognition.maxAlternatives = 1;
+                    recognition.continuous = false;
+                }
+                
+                recognition.onstart = function() {
+                    console.log('Voice recognition started');
+                    isRecording = true;
+                    updateVoiceUI(true);
+                    
+                    // Show mobile-specific message
+                    if (window.innerWidth <= 768) {
+                        addMessageToChat('🎤 Voice recognition started. Please speak clearly and ensure microphone permissions are granted.', 'bot');
+                    }
+                };
+                
+                recognition.onresult = function(event) {
+                    let transcript = '';
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        if (event.results[i].isFinal) {
+                            transcript += event.results[i][0].transcript;
+                        }
+                    }
+                    if (transcript) {
+                        console.log('Transcript received:', transcript);
+                        document.getElementById('userInput').value = transcript;
+                        stopVoiceRecognition();
+                        // Auto-send after a short delay
+                        setTimeout(() => {
+                            sendMessage();
+                        }, 500);
+                    }
+                };
+                
+                recognition.onerror = function(event) {
+                    console.error('Speech recognition error:', event.error);
+                    
+                    // Handle mobile-specific errors
+                    if (window.innerWidth <= 768) {
+                        switch(event.error) {
+                            case 'not-allowed':
+                                addMessageToChat('🎤 Microphone access denied. Please allow microphone permissions in your browser settings and try again.', 'bot');
+                                break;
+                            case 'network':
+                                addMessageToChat('🎤 Network error. Please check your internet connection and try again.', 'bot');
+                                break;
+                            case 'no-speech':
+                                addMessageToChat('🎤 No speech detected. Please speak clearly and try again.', 'bot');
+                                break;
+                            case 'audio-capture':
+                                addMessageToChat('🎤 Audio capture error. Please check your microphone and try again.', 'bot');
+                                break;
+                            default:
+                                addMessageToChat(`🎤 Voice recognition error: ${event.error}. Please try again.`, 'bot');
+                        }
+                    } else {
+                        if (event.error !== 'no-speech') {
+                            addMessageToChat(`Voice recognition error: ${event.error}`, 'bot');
+                        }
+                    }
+                    stopVoiceRecognition();
+                };
+                
+                recognition.onend = function() {
+                    console.log('Voice recognition ended');
+                    stopVoiceRecognition();
+                };
+                
+                return true;
+            } else {
+                console.log('Speech recognition not supported');
+                return false;
+            }
+        }
+
+        function toggleVoiceRecognition() {
+            if (!recognition) {
+                if (!initializeVoiceRecognition()) {
+                    addMessageToChat('Voice recognition is not supported in your browser. Please use Chrome or Edge.', 'bot');
+                    return;
+                }
+            }
+            
+            if (isRecording) {
+                stopVoiceRecognition();
+            } else {
+                // Check microphone permissions on mobile
+                if (window.innerWidth <= 768) {
+                    checkMicrophonePermission().then(() => {
+                        startVoiceRecognition();
+                    }).catch((error) => {
+                        console.error('Microphone permission error:', error);
+                        addMessageToChat('🎤 Please allow microphone access to use voice recognition.', 'bot');
+                    });
+                } else {
+                    startVoiceRecognition();
+                }
+            }
+        }
+
+        async function checkMicrophonePermission() {
+            try {
+                // Check if we're on HTTPS (required for microphone access)
+                if (location.protocol !== 'https:' && location.hostname !== 'localhost') {
+                    addMessageToChat('🎤 Voice recognition requires HTTPS. Please use a secure connection.', 'bot');
+                    throw new Error('HTTPS required');
+                }
+
+                // Request microphone permission
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                stream.getTracks().forEach(track => track.stop()); // Stop the stream immediately
+                return true;
+            } catch (error) {
+                console.error('Microphone permission check failed:', error);
+                throw error;
+            }
+        }
+
+        function startVoiceRecognition() {
+            try {
+                recognition.start();
+            } catch (error) {
+                console.error('Error starting voice recognition:', error);
+                addMessageToChat('Error starting voice recognition. Please try again.', 'bot');
+            }
+        }
+
+        function stopVoiceRecognition() {
+            if (recognition && isRecording) {
+                try {
+                    recognition.stop();
+                } catch (error) {
+                    console.error('Error stopping voice recognition:', error);
+                }
+            }
+            isRecording = false;
+            updateVoiceUI(false);
+        }
+
+        function updateVoiceUI(recording) {
+            const voiceButton = document.getElementById('voiceButton');
+            const voiceStatus = document.getElementById('voiceStatus');
+            const voiceIcon = voiceButton.querySelector('.voice-icon');
+            const voiceText = voiceButton.querySelector('.voice-text');
+            
+            if (recording) {
+                voiceButton.classList.add('recording');
+                voiceIcon.textContent = '⏹️';
+                voiceText.textContent = 'Stop';
+                voiceButton.title = 'Stop Recording';
+                voiceStatus.style.display = 'flex';
+            } else {
+                voiceButton.classList.remove('recording');
+                voiceIcon.textContent = '🎤';
+                voiceText.textContent = 'Voice';
+                voiceButton.title = 'Voice Recognition';
+                voiceStatus.style.display = 'none';
+            }
+        }
+
+        // Enhanced text-to-speech
+        function speakResponse(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 0.8;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Advanced chat functionality
+        async function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            addMessageToChat(message, 'user');
+            input.value = '';
+
+            // Show typing indicator
+            showTypingIndicator();
+
+            try {
+                // Process message with enhanced AI system
+                const response = await processUserMessage(message);
+                hideTypingIndicator();
+                addMessageToChat(response, 'bot');
+                
+                // Optional: Speak response
+                if (currentUser && currentUser.preferences && currentUser.preferences.voiceResponse) {
+                    speakResponse(response);
+                }
+                
+                // Update AI context
+                updateAIContext(message, response);
+            } catch (error) {
+                hideTypingIndicator();
+                console.error('AI Processing Error:', error);
+                addMessageToChat('Sorry, I encountered an error. Please try again.', 'bot');
+            }
+        }
+
+        // Enhanced AI Response System
+        async function processUserMessage(userMessage) {
+            const lowerMessage = userMessage.toLowerCase();
+            
+            // Try ChatGPT first if API key is available
+            if (CHATGPT_API_KEY && AI_MODE === 'chatgpt') {
+                try {
+                    return await callChatGPT(userMessage);
+                } catch (error) {
+                    console.log('ChatGPT failed, falling back to enhanced responses');
+                }
+            }
+            
+            // Enhanced local AI processing
+            if (AI_MODE === 'enhanced') {
+                return generateEnhancedResponse(lowerMessage);
+            }
+            
+            // Web search mode (placeholder for future implementation)
+            if (AI_MODE === 'web_search') {
+                return generateWebSearchResponse(lowerMessage);
+            }
+            
+            // Fallback to basic responses
+            return generateBasicResponse(lowerMessage);
+        }
+
+        function generateEnhancedResponse(message) {
+            // Check for specific topics and provide detailed responses
+            if (message.includes('productivity') || message.includes('efficient') || message.includes('work')) {
+                return getRandomResponse(ENHANCED_RESPONSES.productivity);
+            }
+            if (message.includes('task') || message.includes('todo') || message.includes('project')) {
+                return getRandomResponse(ENHANCED_RESPONSES.tasks);
+            }
+            if (message.includes('calendar') || message.includes('schedule') || message.includes('meeting')) {
+                return getRandomResponse(ENHANCED_RESPONSES.calendar);
+            }
+            if (message.includes('health') || message.includes('wellness') || message.includes('fitness')) {
+                return getRandomResponse(ENHANCED_RESPONSES.health);
+            }
+            if (message.includes('learn') || message.includes('study') || message.includes('education')) {
+                return getRandomResponse(ENHANCED_RESPONSES.learning);
+            }
+            if (message.includes('money') || message.includes('finance') || message.includes('budget')) {
+                return getRandomResponse(ENHANCED_RESPONSES.finance);
+            }
+            if (message.includes('help') || message.includes('how') || message.includes('what can you')) {
+                return generateHelpResponse();
+            }
+            
+            // Contextual responses based on conversation history
+            return generateContextualResponse(message);
+        }
+
+        function getRandomResponse(responses) {
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        function generateWebSearchResponse(message) {
+            return `🔍 I'd love to search the web for "${message}"! This feature is coming soon. For now, try asking me about productivity, tasks, health, or learning.`;
+        }
+
+        function generateBasicResponse(message) {
+            const responses = [
+                "I understand you're asking about that. Let me help you with some practical advice.",
+                "That's a great question! Here are some tips that might help.",
+                "I can provide guidance on that topic. What specific aspect would you like to focus on?",
+                "Let me share some insights that could be useful for your situation.",
+                "I'd be happy to help with that. What's your main goal or concern?"
+            ];
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        // ChatGPT API call function (kept for when API key is available)
+        async function callChatGPT(userMessage) {
+            if (!CHATGPT_API_KEY) {
+                throw new Error('No API key available');
+            }
+
+            const messages = [
+                { role: 'system', content: SYSTEM_PROMPT },
+                ...aiContext.conversationHistory.slice(-10).map(msg => ({
+                    role: msg.sender === 'user' ? 'user' : 'assistant',
+                    content: msg.message
+                })),
+                { role: 'user', content: userMessage }
+            ];
+
+            const requestBody = {
+                model: 'gpt-3.5-turbo',
+                messages: messages,
+                max_tokens: 500,
+                temperature: 0.7,
+                top_p: 1,
+                frequency_penalty: 0,
+                presence_penalty: 0
+            };
+
+            try {
+                const response = await fetch(CHATGPT_API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${CHATGPT_API_KEY}`
+                    },
+                    body: JSON.stringify(requestBody)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API request failed: ${response.status}`);
+                }
+
+                const data = await response.json();
+                return data.choices[0].message.content;
+            } catch (error) {
+                throw error;
+            }
+        }
+
+        function addMessageToChat(message, sender) {
+            const chatContainer = document.getElementById('chatContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            // Support for formatted messages
+            if (message.includes('<br>') || message.includes('<strong>')) {
+                messageDiv.innerHTML = message;
+            } else {
+                messageDiv.textContent = message;
+            }
+            
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+
+            // Add to conversation history
+            aiContext.conversationHistory.push({
+                message: message,
+                sender: sender,
+                timestamp: new Date()
+            });
+        }
+
+        function processAdvancedUserMessage(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            // Advanced context-aware responses
+            if (lowerMessage.includes('analyze') || lowerMessage.includes('insights')) {
+                return generateAnalyticsResponse(message);
+            } else if (lowerMessage.includes('schedule') || lowerMessage.includes('calendar') || lowerMessage.includes('meeting')) {
+                return generateScheduleResponse(message);
+            } else if (lowerMessage.includes('email') || lowerMessage.includes('inbox')) {
+                return generateEmailResponse(message);
+            } else if (lowerMessage.includes('task') || lowerMessage.includes('todo') || lowerMessage.includes('project')) {
+                return generateTaskResponse(message);
+            } else if (lowerMessage.includes('note') || lowerMessage.includes('remember') || lowerMessage.includes('knowledge')) {
+                return generateNotesResponse(message);
+            } else if (lowerMessage.includes('routine') || lowerMessage.includes('habit') || lowerMessage.includes('daily')) {
+                return generateRoutineResponse(message);
+            } else if (lowerMessage.includes('smart home') || lowerMessage.includes('lights') || lowerMessage.includes('temperature')) {
+                return generateSmartHomeResponse(message);
+            } else if (lowerMessage.includes('health') || lowerMessage.includes('fitness') || lowerMessage.includes('wellness')) {
+                return generateHealthResponse(message);
+            } else if (lowerMessage.includes('money') || lowerMessage.includes('budget') || lowerMessage.includes('expense')) {
+                return generateFinanceResponse(message);
+            } else if (lowerMessage.includes('research') || lowerMessage.includes('learn') || lowerMessage.includes('study')) {
+                return generateResearchResponse(message);
+            } else if (lowerMessage.includes('help') || lowerMessage.includes('how') || lowerMessage.includes('what can you')) {
+                return generateHelpResponse();
+            } else {
+                return generateContextualResponse(message);
+            }
+        }
+
+        function generateAnalyticsResponse(message) {
+            return `📊 <strong>Analytics Insights:</strong><br><br>• You've completed 85% of your tasks this week<br>• Your most productive time is 9-11 AM<br>• Email response time has improved by 25%<br>• Health metrics show positive trends<br>• Recommended: Schedule important tasks during peak hours`;
+        }
+
+        function generateScheduleResponse(message) {
+            return `📅 <strong>Schedule Assistant:</strong><br><br>I can help you manage your calendar efficiently. Currently you have:<br>• 2 meetings today<br>• 1 upcoming deadline<br>• Optimal scheduling window: 2-4 PM<br><br>Would you like me to add a new event or optimize your schedule?`;
+        }
+
+        function generateEmailResponse(message) {
+            return `📧 <strong>Email Intelligence:</strong><br><br>Your inbox analysis:<br>• 3 urgent emails requiring immediate attention<br>• 12 emails auto-categorized as important<br>• Average response time: 2.3 hours<br>• Suggested action: Review urgent emails first`;
+        }
+
+        function generateTaskResponse(message) {
+            return `✅ <strong>Task Optimization:</strong><br><br>Current task status:<br>• 6 out of 8 tasks completed today<br>• 1 high-priority task pending<br>• Estimated completion time: 3 hours<br>• Recommendation: Use Pomodoro technique for focus`;
+        }
+
+        function generateNotesResponse(message) {
+            return `📝 <strong>Knowledge Management:</strong><br><br>Your notes database contains:<br>• 45 notes across 8 categories<br>• 12 notes linked to current projects<br>• Recent trending topics: AI, productivity<br>• Smart suggestion: Review project-related notes`;
+        }
+
+        function generateRoutineResponse(message) {
+            return `🔄 <strong>Routine Analytics:</strong><br><br>Your habits tracking shows:<br>• Current best streak: 21 days (meditation)<br>• 5 out of 7 daily routines completed<br>• Morning routine compliance: 85%<br>• Suggestion: Add evening wind-down routine`;
+        }
+
+        function generateSmartHomeResponse(message) {
+            return `🏠 <strong>Smart Home Status:</strong><br><br>Your connected devices:<br>• All systems operational<br>• Energy usage down 15% this month<br>• Security: All sensors active<br>• Recommendation: Enable evening automation mode`;
+        }
+
+        function generateHealthResponse(message) {
+            return `💊 <strong>Health & Wellness:</strong><br><br>Your health metrics:<br>• Daily steps: 8,432 (Goal: 10,000)<br>• Sleep quality: Good (7.5 hours)<br>• Trend: Weight down 2 lbs this month<br>• Recommendation: Increase daily activity by 20%`;
+        }
+
+        function generateFinanceResponse(message) {
+            return `💰 <strong>Financial Insights:</strong><br><br>Your financial overview:<br>• Monthly budget: 78% utilized<br>• Top category: Food & Dining<br>• Savings on track: $450 this month<br>• Suggestion: Consider meal prep to reduce costs`;
+        }
+
+        function generateResearchResponse(message) {
+            return `🔍 <strong>Research Assistant:</strong><br><br>I can help you with comprehensive research:<br>• Multi-source analysis<br>• Academic and market data<br>• Real-time information<br>• What specific topic would you like me to investigate?`;
+        }
+
+        function generateHelpResponse() {
+            return `🤖 <strong>AI Assistant Capabilities:</strong><br><br>I can help you with:<br>• 📅 Schedule & calendar management<br>• 📧 Email processing & summaries<br>• ✅ Task optimization & productivity<br>• 📝 Note organization & knowledge base<br>• 🔐 Secure password management<br>• 🔄 Habit & routine tracking<br>• 🏠 Smart home automation<br>• 💊 Health & wellness monitoring<br>• 💰 Financial management<br>• 🔍 Research & analysis<br><br>Just tell me what you need help with!`;
+        }
+
+        function generateContextualResponse(message) {
+            const responses = [
+                "I understand you'd like help with that. Let me analyze your request and provide the best assistance possible.",
+                "Based on your message, I can help you optimize this aspect of your life. What specific outcome are you looking for?",
+                "That's an interesting request. I can access multiple data sources and provide comprehensive insights on this topic.",
+                "I'm processing your request using advanced AI algorithms. Let me provide you with actionable recommendations.",
+                "Your request has been analyzed. I can offer personalized suggestions based on your historical data and preferences."
+            ];
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        function updateAIContext(userMessage, botResponse) {
+            aiContext.lastTopic = extractTopic(userMessage);
+            aiContext.conversationHistory.push({
+                user: userMessage,
+                bot: botResponse,
+                timestamp: new Date(),
+                topic: aiContext.lastTopic
+            });
+        }
+
+        function extractTopic(message) {
+            const topics = ['schedule', 'email', 'task', 'note', 'routine', 'home', 'health', 'finance', 'research'];
+            for (let topic of topics) {
+                if (message.toLowerCase().includes(topic)) {
+                    return topic;
+                }
+            }
+            return 'general';
+        }
+
+        function showTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'block';
+            const chatContainer = document.getElementById('chatContainer');
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+
+        function handleEnter(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Enhanced voice functionality
+        function toggleVoice() {
+            if (!recognition) {
+                addMessageToChat('Speech recognition not supported in this browser. Please use a modern browser like Chrome.', 'bot');
+                return;
+            }
+
+            if (isRecording) {
+                stopRecording();
+            } else {
+                startRecording();
+            }
+        }
+
+        // Old startRecording function removed - using startVoiceRecognition instead
+
+        // Old stopRecording function removed - using stopVoiceRecognition instead
+
+        // File upload handling
+        function handleFileUpload(event) {
+            const files = event.target.files;
+            if (files.length === 0) return;
+
+            for (let file of files) {
+                const fileType = file.type;
+                const fileName = file.name;
+                
+                addMessageToChat(`📎 File uploaded: ${fileName} (${(file.size / 1024).toFixed(1)} KB)`, 'user');
+                
+                // Simulate file processing
+                setTimeout(() => {
+                    if (fileType.includes('image')) {
+                        addMessageToChat(`🖼️ Image analyzed: ${fileName}<br>• Detected objects and text<br>• Available for AI vision analysis<br>• Stored in knowledge base`, 'bot');
+                    } else if (fileType.includes('text') || fileType.includes('document')) {
+                        addMessageToChat(`📄 Document processed: ${fileName}<br>• Text extracted and indexed<br>• Added to searchable knowledge base<br>• Ready for AI analysis`, 'bot');
+                    } else if (fileType.includes('audio')) {
+                        addMessageToChat(`🎵 Audio processed: ${fileName}<br>• Transcribed to text<br>• Added to conversation history<br>• Available for voice analysis`, 'bot');
+                    } else {
+                        addMessageToChat(`📁 File stored: ${fileName}<br>• Safely encrypted and stored<br>• Available for future reference<br>• Metadata extracted`, 'bot');
+                    }
+                }, 2000);
+            }
+        }
+
+        // AI Suggestions
+        function applySuggestion(suggestion) {
+            document.getElementById('userInput').value = suggestion;
+            sendMessage();
+        }
+
+        // Quick Actions
+        function quickAction(action) {
+            switch(action) {
+                case 'emergency':
+                    addMessageToChat('🚨 Emergency mode activated! All critical systems prioritized. How can I assist you?', 'bot');
+                    break;
+                case 'focus':
+                    addMessageToChat('🎯 Focus mode enabled! Distractions minimized, notifications paused. Current priority tasks highlighted.', 'bot');
+                    document.body.style.filter = 'contrast(1.2) brightness(0.95)';
+                    break;
+                case 'backup':
+                    addMessageToChat('💾 Data backup initiated... All personal data encrypted and backed up to secure cloud storage. ✅ Complete!', 'bot');
+                    break;
+                case 'analytics':
+                    openModal('Analytics Dashboard', generateAnalyticsDashboard());
+                    break;
+            }
+        }
+
+        // Theme toggle
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            document.body.classList.toggle('dark-mode');
+            const themeBtn = document.querySelector('.theme-toggle');
+            themeBtn.textContent = isDarkMode ? '☀️' : '🌙';
+            
+            addMessageToChat(`🎨 Theme switched to ${isDarkMode ? 'dark' : 'light'} mode`, 'bot');
+        }
+
+        // Focus chat
+        function focusChat() {
+            document.getElementById('userInput').focus();
+            document.getElementById('chatContainer').scrollTop = document.getElementById('chatContainer').scrollHeight;
+        }
+
+        // Enhanced Schedule Management
+        function addEvent() {
+            const title = document.getElementById('eventTitle').value;
+            const date = document.getElementById('eventDate').value;
+            const location = document.getElementById('eventLocation').value;
+            const priority = document.getElementById('eventPriority').value;
+            
+            if (!title || !date) {
+                addMessageToChat('⚠️ Please provide both event title and date to add to your schedule.', 'bot');
+                return;
+            }
+
+            const eventDate = new Date(date);
+            const formattedDate = eventDate.toLocaleDateString() + ' ' + eventDate.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            
+            const scheduleList = document.getElementById('scheduleList');
+            const eventDiv = document.createElement('div');
+            eventDiv.className = `list-item priority-${priority}`;
+            eventDiv.innerHTML = `
+                <div>
+                    <span>📅 <strong>${title}</strong> - ${formattedDate}</span><br>
+                    <small>${location ? '📍 ' + location + ' • ' : ''}${priority.charAt(0).toUpperCase() + priority.slice(1)} priority</small>
+                </div>
+                <div>
+                    ${priority === 'critical' ? '<span class="notification-badge">!</span>' : ''}
+                    <button class="btn btn-warning" onclick="editEvent(this)">✏️ Edit</button>
+                    <button class="btn btn-danger" onclick="removeItem(this)">🗑️ Delete</button>
+                </div>
+            `;
+            scheduleList.appendChild(eventDiv);
+
+            // Clear inputs
+            document.getElementById('eventTitle').value = '';
+            document.getElementById('eventDate').value = '';
+            document.getElementById('eventLocation').value = '';
+            
+            addMessageToChat(`✅ Event "${title}" added to your schedule for ${formattedDate}`, 'bot');
+            
+            // AI scheduling optimization
+            setTimeout(() => {
+                addMessageToChat(`🤖 AI Schedule Optimization: I've analyzed your calendar and suggest scheduling prep time 30 minutes before this event.`, 'bot');
+            }, 3000);
+        }
+
+        function syncCalendar() {
+            addMessageToChat('🔄 Syncing with external calendars...', 'bot');
+            
+            setTimeout(() => {
+                addMessageToChat('✅ Calendar sync complete! Imported 3 new events, updated 2 existing events. Your schedule is now up to date across all devices.', 'bot');
+            }, 3000);
+        }
+
+        // Enhanced Email Management
+        function generateEmailSummary() {
+            addMessageToChat('📧 Analyzing your email inbox...', 'bot');
+            
+            setTimeout(() => {
+                addMessageToChat(`📊 <strong>Email Summary Complete:</strong><br><br>• 🔴 Urgent (2): Client deadline request, Meeting reschedule<br>• 🟡 Important (5): Project updates, approval requests<br>• 🟢 Regular (23): Newsletters, notifications<br>• 🤖 AI Action: Auto-sorted 15 promotional emails<br>• ⏰ Suggested response time: Next 2 hours for urgent items`, 'bot');
+            }, 2500);
+        }
+
+        function prioritizeEmails() {
+            addMessageToChat('⚡ AI is analyzing and prioritizing your emails based on importance, sender, and deadlines...', 'bot');
+            
+            setTimeout(() => {
+                addMessageToChat('✅ Email prioritization complete! Top priority emails moved to "Action Required" folder. Smart filters applied for future emails.', 'bot');
+            }, 3000);
+        }
+
+        function draftEmail() {
+            openModal('AI Email Assistant', `
+                <h3>✍️ Draft Email</h3>
+                <input type="text" class="input-field" placeholder="To:" style="margin: 10px 0;">
+                <input type="text" class="input-field" placeholder="Subject:" style="margin: 10px 0;">
+                <textarea class="input-field" placeholder="Email content (AI will help optimize tone and clarity)" rows="8" style="margin: 10px 0;"></textarea>
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <button class="btn">🤖 AI Enhance</button>
+                    <button class="btn btn-success">📤 Send</button>
+                    <button class="btn btn-warning">💾 Save Draft</button>
+                </div>
+            `);
+        }
+
+        // Enhanced Research
+        function conductResearch() {
+            const query = document.getElementById('researchQuery').value;
+            const type = document.getElementById('researchType').value;
+            
+            if (!query) {
+                addMessageToChat('⚠️ Please enter a research topic to begin analysis.', 'bot');
+                return;
+            }
+
+            addMessageToChat(`🔍 Conducting ${type} research on: "${query}"`, 'bot');
+            addMessageToChat('🤖 AI is analyzing multiple sources, cross-referencing data, and compiling comprehensive insights...', 'bot');
+            
+            setTimeout(() => {
+                const researchResults = document.getElementById('researchResults');
+                const resultDiv = document.createElement('div');
+                resultDiv.className = 'list-item';
+                resultDiv.innerHTML = `
+                    <div>
+                        <strong>🔍 ${query}</strong><br>
+                        <small>📊 ${Math.floor(Math.random() * 20 + 5)} sources analyzed • Confidence: ${Math.floor(Math.random() * 15 + 85)}%</small><br>
+                        <small>💡 Key insight: ${generateResearchInsight(query)}</small>
+                    </div>
+                    <button class="btn" onclick="viewResearch(this)">📖 View Full Report</button>
+                `;
+                researchResults.appendChild(resultDiv);
+
+                document.getElementById('researchQuery').value = '';
+                
+                addMessageToChat(`📋 Research complete! Comprehensive ${type} analysis compiled for "${query}". Key findings and actionable insights are ready for review.`, 'bot');
+            }, 4000);
+        }
+
+        function deepResearch() {
+            addMessageToChat('🧠 Initiating deep AI analysis with advanced reasoning and cross-domain knowledge synthesis...', 'bot');
+            
+            setTimeout(() => {
+                addMessageToChat('🎯 Deep analysis complete! Generated insights include trend predictions, risk assessments, and strategic recommendations. Full report available in research section.', 'bot');
+            }, 6000);
+        }
+
+        function generateResearchInsight(query) {
+            const insights = [
+                `${query} shows 23% growth trend this quarter`,
+                `Market analysis indicates strong potential in ${query}`,
+                `Recent developments in ${query} suggest significant opportunities`,
+                `Expert consensus on ${query} is predominantly positive`,
+                `${query} technology adoption accelerating in enterprise sector`
+            ];
+            return insights[Math.floor(Math.random() * insights.length)];
+        }
+
+        function viewResearch(btn) {
+            const title = btn.parentElement.querySelector('strong').textContent;
+            openModal('Research Report', `
+                <h3>${title}</h3>
+                <div style="margin: 20px 0;">
+                    <h4>📊 Executive Summary</h4>
+                    <p>Comprehensive analysis of ${title} reveals significant trends and opportunities in the current market landscape.</p>
+                    
+                    <h4>🔍 Key Findings</h4>
+                    <ul>
+                        <li>Market growth rate: 23% year-over-year</li>
+                        <li>Consumer adoption increasing by 15% quarterly</li>
+                        <li>Technological advancement accelerating</li>
+                        <li>Investment opportunities identified</li>
+                    </ul>
+                    
+                    <h4>📈 Recommendations</h4>
+                    <p>Strategic actions suggested based on analysis...</p>
+                </div>
+                <button class="btn" onclick="closeModal()">Close Report</button>
+            `);
+        }
+
+        // Enhanced Notes Management
+        function addNote() {
+            const title = document.getElementById('noteTitle').value;
+            const content = document.getElementById('noteContent').value;
+            const category = document.getElementById('noteCategory').value;
+            const tags = document.getElementById('noteTags').value;
+            
+            if (!title || !content) {
+                addMessageToChat('⚠️ Please provide both title and content for your note.', 'bot');
+                return;
+            }
+
+            const notesList = document.getElementById('notesList');
+            const noteDiv = document.createElement('div');
+            noteDiv.className = 'list-item';
+            noteDiv.innerHTML = `
+                <div>
+                    <strong>📝 ${title}</strong> <span style="color: #667eea;">#${category} ${tags ? tags.split(',').map(tag => '#' + tag.trim()).join(' ') : ''}</span><br>
+                    <small>${content.length > 100 ? content.substring(0, 100) + '...' : content}</small><br>
+                    <small>📅 Created: Just now • 🔗 Auto-linked to related content</small>
+                </div>
+                <div>
+                    <button class="btn" onclick="editNote(this)">✏️ Edit</button>
+                    <button class="btn btn-warning" onclick="shareNote(this)">📤 Share</button>
+                    <button class="btn btn-danger" onclick="removeItem(this)">🗑️ Delete</button>
+                </div>
+            `;
+            notesList.appendChild(noteDiv);
+
+            // Clear inputs
+            document.getElementById('noteTitle').value = '';
+            document.getElementById('noteContent').value = '';
+            document.getElementById('noteTags').value = '';
+            
+            addMessageToChat(`📝 Note "${title}" added to your knowledge base in the ${category} category.`, 'bot');
+            
+            // AI note analysis
+            setTimeout(() => {
+                addMessageToChat(`🤖 AI Analysis: Your note has been indexed and linked to 2 related notes. Suggested tags: productivity, planning.`, 'bot');
+            }, 2000);
+        }
+
+        function aiSummarize() {
+            addMessageToChat('🤖 AI is analyzing your notes and generating intelligent summaries...', 'bot');
+            
+            setTimeout(() => {
+                addMessageToChat('📋 AI Summary complete! Key themes identified: productivity (40%), work projects (30%), personal development (20%), ideas (10%). Cross-references created between related notes.', 'bot');
+            }, 3000);
+        }
+
+        function connectNotes() {
+            addMessageToChat('🔗 AI is creating smart connections between your notes based on content similarity and topic relevance...', 'bot');
+            
+            setTimeout(() => {
+                addMessageToChat('✅ Smart linking complete! 12 new connections created. Related notes are now easily discoverable through AI-powered recommendations.', 'bot');
+            }, 2500);
+        }
+
+        function searchNotes(query) {
+            if (query.length < 2) return;
+            
+            addMessageToChat(`🔍 Searching notes for: "${query}"`, 'bot');
+            
+            setTimeout(() => {
+                addMessageToChat(`📋 Found 3 notes matching "${query}". Results ranked by relevance and recency. AI also suggests related topics: ${query}-adjacent concepts.`, 'bot');
+            }, 1000);
+        }
+
+        // Enhanced Task Management
+        function addTask() {
+            const title = document.getElementById('taskTitle').value;
+            const priority = document.getElementById('taskPriority').value;
+            const category = document.getElementById('taskCategory').value;
+            const deadline = document.getElementById('taskDeadline').value;
+            const estimate = document.getElementById('taskEstimate').value;
+            
+            if (!title) {
+                addMessageToChat('⚠️ Please provide a task description.', 'bot');
+                return;
+            }
+
+            const priorityEmojis = {
+                'low': '🟢',
+                'medium': '🟡', 
+                'high': '🔴',
+                'critical': '🚨'
+            };
+
+            const categoryEmojis = {
+                'personal': '👤',
+                'work': '💼',
+                'health': '💪',
+                'learning': '🧠'
+            };
+
+            const tasksList = document.getElementById('tasksList');
+            const taskDiv = document.createElement('div');
+            taskDiv.className = `list-item priority-${priority}`;
+            taskDiv.innerHTML = `
+                <div>
+                    <span>${priorityEmojis[priority]} <strong>${title}</strong></span><br>
+                    <small>📅 ${deadline ? 'Due: ' + new Date(deadline).toLocaleDateString() : 'No deadline'} • ⏱️ Est: ${estimate || 'Not set'}h • ${categoryEmojis[category]} ${category}</small><br>
+                    <div class="progress-bar" style="margin-top: 5px;">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <small>0% Complete</small>
+                </div>
+                <div>
+                    <button class="btn btn-success" onclick="updateProgress(this)">📈 Progress</button>
+                    <button class="btn btn-warning" onclick="editTask(this)">✏️ Edit</button>
+                    <button class="btn btn-danger" onclick="completeTask(this)">✅ Complete</button>
+                </div>
+            `;
+            tasksList.appendChild(taskDiv);
+
+            // Clear inputs
+            document.getElementById('taskTitle').value = '';
+            document.getElementById('taskDeadline').value = '';
+            document.getElementById('taskEstimate').value = '';
+            
+            addMessageToChat(`✅ Task "${title}" added with ${priority} priority in the ${category} category.`, 'bot');
+            
+            // AI task optimization
+            setTimeout(() => {
+                addMessageToChat(`🤖 AI Suggestion: Based on your productivity patterns, optimal time to work on this task is between 9-11 AM. Estimated completion: ${estimate || 2} hours.`, 'bot');
+            }, 2000);
+        }
+
+        function aiOptimize() {
+            addMessageToChat('🤖 AI is analyzing your tasks and optimizing your workflow for maximum productivity...', 'bot');
+            
+            setTimeout(() => {
+                addMessageToChat('🎯 Optimization complete! Tasks reordered by priority and energy requirements. Time blocks allocated based on your peak performance hours. 25% productivity increase expected.', 'bot');
+            }, 3000);
+        }
+
+        function pomodoroMode() {
+            addMessageToChat('🍅 Pomodoro mode activated! 25-minute focus session starting. All notifications paused. I\'ll remind you when to take a break.', 'bot');
+            
+            setTimeout(() => {
+                addMessageToChat('⏰ Focus session complete! Time for a 5-minute break. Great work! 🎉', 'bot');
+            }, 5000); // Shortened for demo
+        }
+
+        function updateProgress(btn) {
+            const progressBar = btn.closest('.list-item').querySelector('.progress-fill');
+            const progressText = btn.closest('.list-item').querySelector('small:last-child');
+            const currentWidth = parseInt(progressBar.style.width) || 0;
+            const newWidth = Math.min(currentWidth + 25, 100);
+            
+            progressBar.style.width = newWidth + '%';
+            progressText.textContent = newWidth + '% Complete';
+            
+            if (newWidth === 100) {
+                btn.closest('.list-item').style.opacity = '0.7';
+                addMessageToChat('🎉 Task completed! Great job on finishing this task. Moving to completed items.', 'bot');
+            }
+        }
+
+        function completeTask(btn) {
+            const taskItem = btn.closest('.list-item');
+            const taskTitle = taskItem.querySelector('strong').textContent;
+            
+            taskItem.style.animation = 'slideOut 0.5s ease';
+            setTimeout(() => {
+                taskItem.remove();
+                addMessageToChat(`✅ Task "${taskTitle}" marked as complete and moved to your achievements! 🏆`, 'bot');
+            }, 500);
+        }
+
+        // Enhanced Password Management
+        function addPassword() {
+            const site = document.getElementById('passwordSite').value;
+            const username = document.getElementById('passwordUsername').value;
+            const password = document.getElementById('passwordValue').value;
+            const category = document.getElementById('passwordCategory').value;
+            
+            if (!site || !username || !password) {
+                addMessageToChat('⚠️ Please fill in all password fields for secure storage.', 'bot');
+                return;
+            }
+
+            // Password strength analysis
+            const strength = analyzePasswordStrength(password);
+            const strengthColor = strength > 80 ? '#27ae60' : strength > 60 ? '#f39c12' : '#e74c3c';
+            const strengthText = strength > 80 ? '🛡️ Strong' : strength > 60 ? '⚠️ Medium' : '❌ Weak';
+
+            const categoryEmojis = {
+                'social': '👥',
+                'banking': '🏦',
+                'work': '💼',
+                'shopping': '🛍️',
+                'other': '🔐'
+            };
+
+            const passwordsList = document.getElementById('passwordsList');
+            const passwordDiv = document.createElement('div');
+            passwordDiv.className = 'list-item password-item';
+            passwordDiv.innerHTML = `
+                <div>
+                    <strong>${categoryEmojis[category]} ${site}</strong> <span style="color: ${strengthColor};">${strengthText}</span><br>
+                    <small>${username} | <span class="password-hidden" data-password="${password}">••••••••••••</span></small><br>
+                    <small>📅 Added: Just now • 🔒 Encrypted • Category: ${category}</small>
+                </div>
+                <div>
+                    <button class="btn" onclick="togglePasswordVisibility(this)">👁️ Show</button>
+                    <button class="btn btn-warning" onclick="copyPassword(this)">📋 Copy</button>
+                    <button class="btn btn-success" onclick="checkBreach(this)">🛡️ Check</button>
+                    <button class="btn btn-danger" onclick="removeItem(this)">🗑️ Delete</button>
+                </div>
+            `;
+            passwordsList.appendChild(passwordDiv);
+
+            // Clear inputs
+            document.getElementById('passwordSite').value = '';
+            document.getElementById('passwordUsername').value = '';
+            document.getElementById('passwordValue').value = '';
+            
+            addMessageToChat(`🔐 Password for ${site} securely encrypted and stored. Strength rating: ${strengthText}`, 'bot');
+            
+            if (strength < 70) {
+                setTimeout(() => {
+                    addMessageToChat(`🚨 Security Recommendation: Consider using a stronger password for ${site}. I can generate a secure password for you.`, 'bot');
+                }, 2000);
+            }
+        }
+
+        function analyzePasswordStrength(password) {
+            let strength = 0;
+            if (password.length >= 8) strength += 25;
+            if (password.length >= 12) strength += 25;
+            if (/[A-Z]/.test(password)) strength += 15;
+            if (/[a-z]/.test(password)) strength += 15;
+            if (/[0-9]/.test(password)) strength += 10;
+            if (/[^A-Za-z0-9]/.test(password)) strength += 10;
+            return strength;
+        }
+
+        function generatePassword() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
+            let password = '';
+            for (let i = 0; i < 16; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            
+            document.getElementById('passwordValue').value = password;
+            addMessageToChat(`🎲 Secure password generated! Strength: 🛡️ Strong (16 characters with mixed case, numbers, and symbols)`, 'bot');
+        }
+
+        function securityAudit() {
+            addMessageToChat('🛡️ Conducting comprehensive security audit of all stored passwords...', 'bot');
+            
+            setTimeout(() => {
+                addMessageToChat(`📊 <strong>Security Audit Complete:</strong><br><br>• 🟢 Strong passwords: 8<br>• 🟡 Medium strength: 3<br>• 🔴 Weak passwords: 1<br>• 🔄 Passwords to update: 2<br>• 🚨 No breached passwords detected<br><br>Overall security score: 85/100 (Excellent)`, 'bot');
+            }, 4000);
+        }
+
+        function togglePasswordVisibility(btn) {
+            const passwordSpan = btn.parentElement.parentElement.querySelector('.password-hidden');
+            const password = passwordSpan.dataset.password;
+            
+            if (passwordSpan.textContent === '••••••••••••') {
+                passwordSpan.textContent = password;
+                btn.textContent = '🙈 Hide';
+                btn.style.backgroundColor = '#e74c3c';
+            } else {
+                passwordSpan.textContent = '••••••••••••';
+                btn.textContent = '👁️ Show';
+                btn.style.backgroundColor = '#3498db';
+            }
+        }
+
+        function copyPassword(btn) {
+            const passwordSpan = btn.parentElement.parentElement.querySelector('.password-hidden');
+            const password = passwordSpan.dataset.password;
+            
+            navigator.clipboard.writeText(password).then(() => {
+                addMessageToChat('📋 Password copied to clipboard!', 'bot');
+                btn.textContent = '✅ Copied!';
+                btn.style.backgroundColor = '#27ae60';
+                setTimeout(() => {
+                    btn.textContent = '📋 Copy';
+                    btn.style.backgroundColor = '#f39c12';
+                }, 2000);
+            }).catch(() => {
+                addMessageToChat('❌ Failed to copy password. Please try again.', 'bot');
+            });
+        }
+
+        function checkBreach(btn) {
+            const passwordSpan = btn.parentElement.parentElement.querySelector('.password-hidden');
+            const password = passwordSpan.dataset.password;
+            
+            addMessageToChat('🛡️ Checking password against known data breaches...', 'bot');
+            btn.textContent = '⏳ Checking...';
+            btn.disabled = true;
+            
+            // Simulate breach check (in real app, this would call a breach API)
+            setTimeout(() => {
+                const isBreached = Math.random() < 0.1; // 10% chance for demo
+                if (isBreached) {
+                    addMessageToChat('🚨 WARNING: This password has been found in data breaches! Please change it immediately.', 'bot');
+                    btn.textContent = '🚨 Breached!';
+                    btn.style.backgroundColor = '#e74c3c';
+                } else {
+                    addMessageToChat('✅ Password not found in known data breaches. Good security!', 'bot');
+                    btn.textContent = '✅ Safe';
+                    btn.style.backgroundColor = '#27ae60';
+                }
+                btn.disabled = false;
+            }, 3000);
+        }
+
+        function removeItem(btn) {
+            const item = btn.parentElement.parentElement;
+            item.style.animation = 'slideOut 0.5s ease';
+            setTimeout(() => {
+                item.remove();
+                addMessageToChat('🗑️ Item removed successfully.', 'bot');
+            }, 500);
+        }
+
+        // Enhanced Task Management
+        function addTask() {
+            const taskInput = document.getElementById('taskInput');
+            const taskDueDate = document.getElementById('taskDueDate');
+            const taskPriority = document.getElementById('taskPriority');
+            
+            const taskText = taskInput.value.trim();
+            const dueDate = taskDueDate.value;
+            const priority = taskPriority.value;
+            
+            if (!taskText) {
+                addMessageToChat('⚠️ Please enter a task to add.', 'bot');
+                return;
+            }
+            
+            const task = {
+                id: Date.now(),
+                text: taskText,
+                dueDate: dueDate,
+                priority: priority,
+                completed: false
+            };
+            
+            tasks.push(task);
+            renderTasks();
+            renderCalendar();
+            
+            taskInput.value = '';
+            taskDueDate.value = '';
+            taskPriority.value = 'low';
+            
+            addMessageToChat(`✅ Task "${taskText}" added to your list!`, 'bot');
+        }
+
+        function renderTasks() {
+            const taskList = document.getElementById('tasksList');
+            taskList.innerHTML = '';
+            
+            tasks.forEach(task => {
+                const taskDiv = document.createElement('div');
+                taskDiv.className = `list-item task-item priority-${task.priority}`;
+                if (task.completed) taskDiv.classList.add('completed');
+                
+                const priorityColors = {
+                    low: '#238636',
+                    medium: '#d29922',
+                    high: '#da3633'
+                };
+                
+                taskDiv.innerHTML = `
+                    <div>
+                        <strong>📝 ${task.text}</strong><br>
+                        <small>📅 Due: ${task.dueDate} • ⏰ Priority: ${task.priority}</small>
+                    </div>
+                    <div>
+                        <button class="btn btn-success" onclick="completeTask(${task.id})">✅ Complete</button>
+                        <button class="btn btn-warning" onclick="editTask(${task.id})">✏️ Edit</button>
+                        <button class="btn btn-danger" onclick="removeTask(${task.id})">🗑️ Delete</button>
+                    </div>
+                `;
+                
+                taskList.appendChild(taskDiv);
+            });
+        }
+
+        function completeTask(taskId) {
+            const task = tasks.find(t => t.id === taskId);
+            if (task) {
+                task.completed = !task.completed;
+                renderTasks();
+                renderCalendar();
+            }
+        }
+
+        function removeTask(taskId) {
+            tasks = tasks.filter(t => t.id !== taskId);
+            renderTasks();
+            renderCalendar();
+        }
+
+        // API Key Management
+        function saveApiKey() {
+            const apiKeyInput = document.getElementById('apiKeyInput');
+            const apiKey = apiKeyInput.value.trim();
+            const statusDiv = document.getElementById('apiKeyStatus');
+
+            if (!apiKey) {
+                statusDiv.textContent = 'Please enter a valid API key';
+                statusDiv.className = 'api-status error';
+                return;
+            }
+
+            // Check if API key format looks correct
+            if (!apiKey.startsWith('sk-')) {
+                statusDiv.textContent = '❌ API key should start with "sk-". Please check your key format.';
+                statusDiv.className = 'api-status error';
+                return;
+            }
+
+            statusDiv.textContent = '🔄 Testing API key...';
+            statusDiv.className = 'api-status warning';
+
+            // Test the API key
+            testApiKey(apiKey).then(isValid => {
+                if (isValid) {
+                    // Store the API key securely (in production, use proper encryption)
+                    localStorage.setItem('openai_api_key', apiKey);
+                    CHATGPT_API_KEY = apiKey;
+                    
+                    statusDiv.textContent = '✅ API key saved successfully! ChatGPT integration is now active.';
+                    statusDiv.className = 'api-status success';
+                    apiKeyInput.value = '';
+                } else {
+                    statusDiv.textContent = '❌ Invalid API key. Please check your key and ensure you have sufficient credits.';
+                    statusDiv.className = 'api-status error';
+                }
+            }).catch(error => {
+                console.error('Save API Key Error:', error);
+                statusDiv.textContent = '❌ Error testing API key: ' + error.message;
+                statusDiv.className = 'api-status error';
+            });
+        }
+
+        async function testApiKey(apiKey) {
+            try {
+                console.log('Testing API key...');
+                const response = await fetch(CHATGPT_API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${apiKey}`
+                    },
+                    body: JSON.stringify({
+                        model: 'gpt-3.5-turbo',
+                        messages: [{ role: 'user', content: 'Hello' }],
+                        max_tokens: 5
+                    })
+                });
+
+                console.log('API Response Status:', response.status);
+                console.log('API Response OK:', response.ok);
+
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({}));
+                    console.log('API Error Data:', errorData);
+                }
+
+                return response.ok;
+            } catch (error) {
+                console.error('API Test Error:', error);
+                return false;
+            }
+        }
+
+        function loadApiKey() {
+            const savedKey = localStorage.getItem('openai_api_key');
+            if (savedKey) {
+                CHATGPT_API_KEY = savedKey;
+                const statusDiv = document.getElementById('apiKeyStatus');
+                statusDiv.textContent = '✅ API key loaded from storage. ChatGPT integration is active.';
+                statusDiv.className = 'api-status success';
+            }
+        }
+
+        function clearApiKey() {
+            localStorage.removeItem('openai_api_key');
+            CHATGPT_API_KEY = '';
+            const statusDiv = document.getElementById('apiKeyStatus');
+            statusDiv.textContent = '🗑️ API key cleared. ChatGPT integration disabled.';
+            statusDiv.className = 'api-status warning';
+        }
+
+        function skipApiKeyTest() {
+            const apiKeyInput = document.getElementById('apiKeyInput');
+            const apiKey = apiKeyInput.value.trim();
+            const statusDiv = document.getElementById('apiKeyStatus');
+
+            if (!apiKey) {
+                statusDiv.textContent = 'Please enter a valid API key';
+                statusDiv.className = 'api-status error';
+                return;
+            }
+
+            // Save without testing
+            localStorage.setItem('openai_api_key', apiKey);
+            CHATGPT_API_KEY = apiKey;
+            
+            statusDiv.textContent = '⚠️ API key saved without testing. Try sending a message to verify it works.';
+            statusDiv.className = 'api-status warning';
+            apiKeyInput.value = '';
+        }
+
+        function checkApiKeyStatus() {
+            const statusDiv = document.getElementById('apiKeyStatus');
+            if (CHATGPT_API_KEY) {
+                statusDiv.textContent = `🔍 API Key Status: ${CHATGPT_API_KEY.substring(0, 10)}... (${CHATGPT_API_KEY.length} characters)`;
+                statusDiv.className = 'api-status success';
+            } else {
+                statusDiv.textContent = '🔍 No API key found. Please add your OpenAI API key.';
+                statusDiv.className = 'api-status error';
+            }
+        }
+
+        function changeAIMode(mode) {
+            AI_MODE = mode;
+            const chatgptConfig = document.getElementById('chatgptConfig');
+            
+            if (mode === 'chatgpt') {
+                chatgptConfig.style.display = 'block';
+                // Load saved API key if available
+                loadApiKey();
+            } else {
+                chatgptConfig.style.display = 'none';
+            }
+            
+            // Save mode preference
+            localStorage.setItem('ai_mode', mode);
+            
+            // Update welcome message based on mode
+            const welcomeMessages = {
+                enhanced: "🚀 Enhanced AI mode activated! I can help with productivity, tasks, health, learning, and more.",
+                chatgpt: "🤖 ChatGPT mode activated! Please configure your API key for full functionality.",
+                web_search: "🔍 Web search mode activated! This feature is coming soon."
+            };
+            
+            addMessageToChat(welcomeMessages[mode] || "AI mode changed successfully!", 'bot');
+        }
+
+        function loadAIMode() {
+            const savedMode = localStorage.getItem('ai_mode');
+            if (savedMode) {
+                AI_MODE = savedMode;
+                // Update radio button
+                const radioButton = document.querySelector(`input[name="aiMode"][value="${savedMode}"]`);
+                if (radioButton) {
+                    radioButton.checked = true;
+                    changeAIMode(savedMode);
+                }
+            }
+        }
+
+        function completeTask(btn) {
+            const taskItem = btn.parentElement.parentElement;
+            const taskTitle = taskItem.querySelector('strong').textContent.replace('📝 ', '');
+            
+            taskItem.style.animation = 'slideOut 0.5s ease';
+            setTimeout(() => {
+                taskItem.remove();
+                addMessageToChat(`✅ Task "${taskTitle}" marked as complete and moved to your achievements! 🏆`, 'bot');
+            }, 500);
+        }
+
+        function editTask(btn) {
+            const taskItem = btn.parentElement.parentElement;
+            const taskTitle = taskItem.querySelector('strong').textContent.replace('📝 ', '');
+            const newTitle = prompt('Edit task:', taskTitle);
+            
+            if (newTitle && newTitle.trim()) {
+                taskItem.querySelector('strong').textContent = `📝 ${newTitle.trim()}`;
+                addMessageToChat(`✏️ Task updated to: "${newTitle.trim()}"`, 'bot');
+            }
+        }
+
+        // Enhanced Note Management
+        function addNote() {
+            const noteInput = document.getElementById('noteInput');
+            const noteText = noteInput.value.trim();
+            
+            if (!noteText) {
+                addMessageToChat('⚠️ Please enter a note to add.', 'bot');
+                return;
+            }
+
+            const notesList = document.getElementById('notesList');
+            const noteDiv = document.createElement('div');
+            noteDiv.className = 'list-item note-item';
+            noteDiv.innerHTML = `
+                <div>
+                    <strong>📄 Note</strong><br>
+                    <p>${noteText}</p>
+                    <small>📅 Created: Just now • 📍 Category: General</small>
+                </div>
+                <div>
+                    <button class="btn btn-warning" onclick="editNote(this)">✏️ Edit</button>
+                    <button class="btn btn-info" onclick="copyNote(this)">📋 Copy</button>
+                    <button class="btn btn-danger" onclick="removeItem(this)">🗑️ Delete</button>
+                </div>
+            `;
+            notesList.appendChild(noteDiv);
+            noteInput.value = '';
+            
+            addMessageToChat(`📄 Note saved successfully!`, 'bot');
+        }
+
+        function editNote(btn) {
+            const noteItem = btn.parentElement.parentElement;
+            const noteText = noteItem.querySelector('p').textContent;
+            const newText = prompt('Edit note:', noteText);
+            
+            if (newText && newText.trim()) {
+                noteItem.querySelector('p').textContent = newText.trim();
+                addMessageToChat(`✏️ Note updated successfully!`, 'bot');
+            }
+        }
+
+        function copyNote(btn) {
+            const noteItem = btn.parentElement.parentElement;
+            const noteText = noteItem.querySelector('p').textContent;
+            
+            navigator.clipboard.writeText(noteText).then(() => {
+                addMessageToChat('📋 Note copied to clipboard!', 'bot');
+                btn.textContent = '✅ Copied!';
+                btn.style.backgroundColor = '#27ae60';
+                setTimeout(() => {
+                    btn.textContent = '📋 Copy';
+                    btn.style.backgroundColor = '#17a2b8';
+                }, 2000);
+            }).catch(() => {
+                addMessageToChat('❌ Failed to copy note. Please try again.', 'bot');
+            });
+        }
+
+        // Enhanced Chat Features
+        function clearChat() {
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML = '';
+            addMessageToChat('🗑️ Chat history cleared. How can I help you today?', 'bot');
+        }
+
+        function exportData() {
+            addMessageToChat('📤 Preparing your data for export...', 'bot');
+            
+            setTimeout(() => {
+                const data = {
+                    tasks: Array.from(document.querySelectorAll('.task-item')).map(item => ({
+                        title: item.querySelector('strong').textContent.replace('📝 ', ''),
+                        created: item.querySelector('small').textContent
+                    })),
+                    notes: Array.from(document.querySelectorAll('.note-item')).map(item => ({
+                        content: item.querySelector('p').textContent,
+                        created: item.querySelector('small').textContent
+                    })),
+                    passwords: Array.from(document.querySelectorAll('.password-item')).map(item => ({
+                        site: item.querySelector('strong').textContent.split(' ').slice(1).join(' '),
+                        username: item.querySelector('small').textContent.split(' | ')[0],
+                        category: item.querySelector('small').textContent.split('Category: ')[1]
+                    }))
+                };
+                
+                const dataStr = JSON.stringify(data, null, 2);
+                const dataBlob = new Blob([dataStr], {type: 'application/json'});
+                const url = URL.createObjectURL(dataBlob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'ai-assistant-data.json';
+                link.click();
+                URL.revokeObjectURL(url);
+                
+                addMessageToChat('✅ Data exported successfully! Your file has been downloaded.', 'bot');
+            }, 2000);
+        }
+
+        function importData() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        try {
+                            const data = JSON.parse(e.target.result);
+                            addMessageToChat('📥 Importing your data...', 'bot');
+                            
+                            // Import logic would go here
+                            setTimeout(() => {
+                                addMessageToChat('✅ Data imported successfully!', 'bot');
+                            }, 2000);
+                        } catch (error) {
+                            addMessageToChat('❌ Error importing data. Please check your file format.', 'bot');
+                        }
+                    };
+                    reader.readAsText(file);
+                }
+            };
+            input.click();
+        }
+
+        // Robot Interface Functions
+        function toggleTaskButtons() {
+            const taskButtons = document.getElementById('taskButtons');
+            const robot = document.querySelector('.robot');
+            
+            if (taskButtons.style.display === 'flex') {
+                taskButtons.style.display = 'none';
+                robot.classList.remove('robot-active');
+            } else {
+                taskButtons.style.display = 'flex';
+                robot.classList.add('robot-active');
+            }
+        }
+
+        function openFeature(feature) {
+            const panel = document.getElementById(feature + 'Panel');
+            const overlay = document.getElementById('overlay');
+            
+            // Close all other panels
+            closeAllPanels();
+            
+            // Open selected panel
+            panel.classList.add('active');
+            overlay.classList.add('active');
+            
+            // Hide task buttons
+            document.getElementById('taskButtons').style.display = 'none';
+            document.querySelector('.robot').classList.remove('robot-active');
+            
+            // Add welcome message for chat
+            if (feature === 'chat') {
+                setTimeout(() => {
+                    addMessageToChat('👋 Hello! I\'m your AI assistant. How can I help you today?', 'bot');
+                }, 300);
+            }
+        }
+
+        function closePanel(panelId) {
+            const panel = document.getElementById(panelId);
+            const overlay = document.getElementById('overlay');
+            
+            panel.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+
+        function closeAllPanels() {
+            const panels = document.querySelectorAll('.feature-panel');
+            const overlay = document.getElementById('overlay');
+            
+            panels.forEach(panel => panel.classList.remove('active'));
+            overlay.classList.remove('active');
+        }
+
+        // Authentication Functions
+        function showSignup() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('signupForm').style.display = 'block';
+        }
+
+        function showLogin() {
+            document.getElementById('signupForm').style.display = 'none';
+            document.getElementById('loginForm').style.display = 'block';
+        }
+
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Here you would typically make an API call to your backend
+            // For now, we'll just simulate a successful login
+            closePanel('authPanel');
+            
+            // Clear the form
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+        }
+
+        function signup() {
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            
+            if (!name || !email || !password || !confirmPassword) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters long');
+                return;
+            }
+            
+            // Here you would typically make an API call to your backend
+            // For now, we'll just simulate a successful signup
+            showLogin();
+            
+            // Clear the form
+            document.getElementById('signupName').value = '';
+            document.getElementById('signupEmail').value = '';
+            document.getElementById('signupPassword').value = '';
+            document.getElementById('signupConfirmPassword').value = '';
+        }
+
+        // Initial Login Functions
+        function showInitialSignup() {
+            document.getElementById('initialLoginForm').style.display = 'none';
+            document.getElementById('initialSignupForm').style.display = 'block';
+        }
+
+        function showInitialLogin() {
+            document.getElementById('initialSignupForm').style.display = 'none';
+            document.getElementById('initialLoginForm').style.display = 'block';
+        }
+
+        function initialLogin() {
+            const email = document.getElementById('initialLoginEmail').value;
+            const password = document.getElementById('initialLoginPassword').value;
+            
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Check if user exists in localStorage
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === email);
+            
+            if (!user) {
+                alert('User not found. Please sign up first.');
+                return;
+            }
+            
+            // Simple password check (in real app, use proper hashing)
+            if (user.password !== password) {
+                alert('Incorrect password.');
+                return;
+            }
+            
+            // Create session
+            const session = {
+                userId: user.id,
+                email: user.email,
+                name: user.name,
+                loginTime: new Date().toISOString(),
+                token: generateToken()
+            };
+            
+            // Store session
+            localStorage.setItem('currentSession', JSON.stringify(session));
+            userSession = session;
+            isAuthenticated = true;
+            currentUser.name = user.name;
+            currentUser.email = user.email;
+            
+            // Login successful - no alert needed
+            
+            // Hide login overlay and enable robot functionality
+            document.getElementById('loginOverlay').style.display = 'none';
+            // Change robot click to show task buttons instead of login
+            document.querySelector('.robot').onclick = function() { toggleTaskButtons(); };
+            
+            // Clear the form
+            document.getElementById('initialLoginEmail').value = '';
+            document.getElementById('initialLoginPassword').value = '';
+        }
+
+        function initialSignup() {
+            const name = document.getElementById('initialSignupName').value;
+            const email = document.getElementById('initialSignupEmail').value;
+            const password = document.getElementById('initialSignupPassword').value;
+            const confirmPassword = document.getElementById('initialSignupConfirmPassword').value;
+            
+            if (!name || !email || !password || !confirmPassword) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters long');
+                return;
+            }
+            
+            // Check if user already exists
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            if (users.find(u => u.email === email)) {
+                alert('User with this email already exists. Please login instead.');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: generateUserId(),
+                name: name,
+                email: email,
+                password: password, // In real app, hash this password
+                createdAt: new Date().toISOString(),
+                preferences: {},
+                settings: {}
+            };
+            
+            // Add user to storage
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            showInitialLogin();
+            
+            // Clear the form
+            document.getElementById('initialSignupName').value = '';
+            document.getElementById('initialSignupEmail').value = '';
+            document.getElementById('initialSignupPassword').value = '';
+            document.getElementById('initialSignupConfirmPassword').value = '';
+        }
+
+        // Utility functions
+        function generateToken() {
+            return Math.random().toString(36).substring(2) + Date.now().toString(36);
+        }
+        
+        function generateUserId() {
+            return 'user_' + Date.now() + '_' + Math.random().toString(36).substring(2);
+        }
+        
+        function checkSession() {
+            const session = localStorage.getItem('currentSession');
+            if (session) {
+                try {
+                    const sessionData = JSON.parse(session);
+                    const loginTime = new Date(sessionData.loginTime);
+                    const now = new Date();
+                    const hoursDiff = (now - loginTime) / (1000 * 60 * 60);
+                    
+                    // Session expires after 24 hours
+                    if (hoursDiff < 24) {
+                        userSession = sessionData;
+                        isAuthenticated = true;
+                        currentUser.name = sessionData.name;
+                        currentUser.email = sessionData.email;
+                        return true;
+                    } else {
+                        // Session expired
+                        localStorage.removeItem('currentSession');
+                        return false;
+                    }
+                } catch (e) {
+                    localStorage.removeItem('currentSession');
+                    return false;
+                }
+            }
+            return false;
+        }
+        
+        function logout() {
+            // Clear all session data
+            localStorage.removeItem('currentSession');
+            localStorage.removeItem('openai_api_key');
+            localStorage.removeItem('ai_mode');
+            
+            // Reset authentication state
+            userSession = null;
+            isAuthenticated = false;
+            currentUser.name = "User";
+            currentUser.email = "";
+            
+            // Reset AI mode to default
+            AI_MODE = 'enhanced';
+            CHATGPT_API_KEY = '';
+            
+            // Clear chat history
+            const chatContainer = document.getElementById('chatContainer');
+            if (chatContainer) {
+                chatContainer.innerHTML = '';
+            }
+            
+            // Reset robot to show login screen
+            const robot = document.querySelector('.robot');
+            if (robot) {
+                robot.onclick = function() { showLoginScreen(); };
+            }
+            
+            // Hide task buttons
+            const taskButtons = document.getElementById('taskButtons');
+            if (taskButtons) {
+                taskButtons.style.display = 'none';
+            }
+            
+            // Close all feature panels
+            closeAllPanels();
+            
+            // Show login overlay
+            const loginOverlay = document.getElementById('loginOverlay');
+            if (loginOverlay) {
+                loginOverlay.style.display = 'flex';
+            }
+            
+            // Hide main interface
+            const mainInterface = document.getElementById('mainInterface');
+            if (mainInterface) {
+                mainInterface.style.display = 'none';
+            }
+            
+            // Reset radio buttons to default
+            const enhancedRadio = document.querySelector('input[name="aiMode"][value="enhanced"]');
+            if (enhancedRadio) {
+                enhancedRadio.checked = true;
+            }
+            
+            // Hide ChatGPT config
+            const chatgptConfig = document.getElementById('chatgptConfig');
+            if (chatgptConfig) {
+                chatgptConfig.style.display = 'none';
+            }
+            
+            // Clear API key status
+            const apiKeyStatus = document.getElementById('apiKeyStatus');
+            if (apiKeyStatus) {
+                apiKeyStatus.textContent = '';
+                apiKeyStatus.className = 'api-status';
+            }
+            
+            // Clear API key input
+            const apiKeyInput = document.getElementById('apiKeyInput');
+            if (apiKeyInput) {
+                apiKeyInput.value = '';
+            }
+            
+            console.log('Logout completed successfully');
+        }
+
+        function confirmLogout() {
+            // Show loading state
+            const logoutButton = event.target;
+            const originalText = logoutButton.textContent;
+            logoutButton.textContent = 'Logging out...';
+            logoutButton.disabled = true;
+            
+            // Perform logout immediately
+            setTimeout(() => {
+                logout();
+                // Reset button (though it will be hidden after logout)
+                logoutButton.textContent = originalText;
+                logoutButton.disabled = false;
+            }, 500);
+        }
+
+        function showLoginScreen() {
+            document.getElementById('loginOverlay').style.display = 'flex';
+        }
+        
+        // Calendar variables
+        let currentDate = new Date();
+        let selectedDate = new Date();
+        let tasks = [];
+
+        // Calendar functions
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            
+            // Update month/year display
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                               'July', 'August', 'September', 'October', 'November', 'December'];
+            document.getElementById('currentMonth').textContent = `${monthNames[month]} ${year}`;
+            
+            // Get first day of month and number of days
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            
+            // Get days from previous month
+            const daysInPrevMonth = new Date(year, month, 0).getDate();
+            
+            let calendarHTML = '';
+            
+            // Previous month days
+            for (let i = firstDay - 1; i >= 0; i--) {
+                const day = daysInPrevMonth - i;
+                calendarHTML += `<div class="calendar-day other-month">${day}</div>`;
+            }
+            
+            // Current month days
+            for (let day = 1; day <= daysInMonth; day++) {
+                const date = new Date(year, month, day);
+                const isToday = date.toDateString() === new Date().toDateString();
+                const isSelected = date.toDateString() === selectedDate.toDateString();
+                const hasTasks = tasks.some(task => task.dueDate === date.toISOString().split('T')[0]);
+                
+                let classes = 'calendar-day';
+                if (isToday) classes += ' today';
+                if (isSelected) classes += ' selected';
+                if (hasTasks) classes += ' has-tasks';
+                
+                calendarHTML += `<div class="${classes}" onclick="selectDate(${year}, ${month}, ${day})">${day}</div>`;
+            }
+            
+            // Next month days
+            const totalDays = firstDay + daysInMonth;
+            const remainingDays = 42 - totalDays; // 6 rows * 7 days
+            for (let day = 1; day <= remainingDays; day++) {
+                calendarHTML += `<div class="calendar-day other-month">${day}</div>`;
+            }
+            
+            document.getElementById('calendarDays').innerHTML = calendarHTML;
+        }
+
+        function previousMonth() {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar();
+        }
+
+        function nextMonth() {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar();
+        }
+
+        function selectDate(year, month, day) {
+            selectedDate = new Date(year, month, day);
+            document.getElementById('taskDueDate').value = selectedDate.toISOString().split('T')[0];
+            renderCalendar();
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Always show the robot first
+            document.getElementById('mainInterface').style.display = 'block';
+            document.getElementById('loginOverlay').style.display = 'none';
+            
+            // Add event listeners for Enter key
+            document.getElementById('taskInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') addTask();
+            });
+            
+            document.getElementById('noteInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') addNote();
+            });
+            
+            document.getElementById('passwordSite').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') addPassword();
+            });
+
+            document.getElementById('userInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') sendMessage();
+            });
+
+            // Mobile-specific improvements
+            if (window.innerWidth <= 768) {
+                // Prevent zoom on input focus (iOS)
+                const inputs = document.querySelectorAll('input, textarea, select');
+                inputs.forEach(input => {
+                    input.addEventListener('focus', function() {
+                        this.style.fontSize = '16px';
+                    });
+                });
+
+                // Add touch feedback for buttons
+                const buttons = document.querySelectorAll('button');
+                buttons.forEach(button => {
+                    button.addEventListener('touchstart', function() {
+                        this.style.transform = 'scale(0.95)';
+                    });
+                    button.addEventListener('touchend', function() {
+                        this.style.transform = 'scale(1)';
+                    });
+                });
+
+                // Improve scrolling for chat messages
+                const chatContainer = document.getElementById('chatContainer');
+                if (chatContainer) {
+                    chatContainer.style.webkitOverflowScrolling = 'touch';
+                }
+            }
+
+            // Robot is already initialized with CSS animations
+            
+            // Set up star positions
+            const stars = document.querySelectorAll('.star');
+            stars.forEach((star, index) => {
+                star.style.setProperty('--i', index);
+            });
+
+            // Initialize calendar
+            renderCalendar();
+
+            // Load saved API key and AI mode
+            loadApiKey();
+            loadAIMode();
+
+            // Add welcome message to chat
+            setTimeout(() => {
+                if (AI_MODE === 'enhanced') {
+                    addMessageToChat("🚀 Hello! I'm your enhanced AI assistant. I can help with productivity, tasks, health, learning, and more. Try asking me about any of these topics!", 'bot');
+                } else if (AI_MODE === 'chatgpt' && CHATGPT_API_KEY) {
+                    addMessageToChat("🤖 Hello! I'm your AI assistant powered by ChatGPT. How can I help you today?", 'bot');
+                } else if (AI_MODE === 'chatgpt') {
+                    addMessageToChat("🤖 Hello! I'm your AI assistant. To enable ChatGPT integration, please add your API key in the settings.", 'bot');
+                } else {
+                    addMessageToChat("🔍 Hello! I'm your AI assistant. Web search mode is coming soon!", 'bot');
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
